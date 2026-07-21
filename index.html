@@ -42,14 +42,14 @@
             align-items: center;
             text-align: center;
             padding: 20px;
-            transition: opacity 1s ease;
+            transition: opacity 0.8s ease, visibility 0.8s;
         }
 
         .star {
             position: absolute;
             background-color: white;
             border-radius: 50%;
-            animation: twinkle var(--duration) infinite ease-in-out;
+            animation: twinkle 2s infinite ease-in-out;
         }
 
         @keyframes twinkle {
@@ -59,30 +59,28 @@
 
         .fade-text {
             color: #ffffff;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             max-width: 600px;
             line-height: 1.8;
-            opacity: 0;
-            animation: fadeIn 3s forwards 1s;
+            margin-bottom: 25px;
+            animation: fadeIn 1.5s ease-in;
         }
 
         .btn-intro {
-            margin-top: 30px;
-            padding: 12px 30px;
+            padding: 14px 32px;
             font-size: 1.2rem;
             background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
             color: white;
             border: none;
             border-radius: 30px;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(255, 75, 114, 0.5);
-            opacity: 0;
-            animation: fadeIn 2s forwards 3.5s;
-            transition: transform 0.3s;
+            box-shadow: 0 0 15px rgba(255, 75, 114, 0.6);
+            transition: transform 0.2s;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .btn-intro:hover {
-            transform: scale(1.05);
+        .btn-intro:active {
+            transform: scale(0.95);
         }
 
         /* ------------------ Screen 2: Password Screen ------------------ */
@@ -94,7 +92,7 @@
             height: 100vh;
             background: linear-gradient(135deg, #fde8ed 0%, #fbcfe8 100%);
             z-index: 900;
-            display: flex;
+            display: none;
             justify-content: center;
             align-items: center;
             flex-direction: column;
@@ -115,10 +113,10 @@
         }
 
         .card-password {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
             text-align: center;
             max-width: 400px;
             width: 100%;
@@ -134,7 +132,7 @@
         }
 
         .card-password p {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             color: #666;
             font-size: 0.95rem;
         }
@@ -148,7 +146,6 @@
             font-size: 1.1rem;
             outline: none;
             margin-bottom: 15px;
-            transition: border 0.3s;
         }
 
         .password-input:focus {
@@ -164,18 +161,14 @@
             border-radius: 10px;
             font-size: 1.1rem;
             cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .btn-main:hover {
-            background-color: #e03e61;
         }
 
         .error-msg {
-            color: red;
-            font-size: 0.85rem;
-            margin-top: 10px;
+            color: #e63946;
+            font-size: 0.9rem;
+            margin-top: 12px;
             display: none;
+            font-weight: bold;
         }
 
         /* ------------------ Screen 3: Main Content ------------------ */
@@ -183,133 +176,106 @@
             display: none;
             max-width: 700px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 30px 20px;
         }
 
         .envelope-wrapper {
             background: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 15px;
             text-align: center;
             box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
-            animation: slideDown 1s ease;
+            margin-bottom: 30px;
         }
 
         .cards-container {
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            margin-bottom: 50px;
+            gap: 15px;
+            margin-bottom: 40px;
         }
 
         .quote-card {
             background: white;
-            padding: 25px;
+            padding: 20px;
             border-radius: 15px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.03);
             border-right: 5px solid var(--primary-color);
-            font-size: 1.1rem;
+            font-size: 1rem;
             line-height: 1.6;
             display: flex;
             align-items: center;
             gap: 15px;
         }
 
-        .quote-card span {
-            font-size: 1.5rem;
-        }
-
-        /* Reasons Section */
         .section-title {
             text-align: center;
             color: var(--primary-color);
             font-family: 'Reem Kufi', sans-serif;
-            font-size: 2rem;
-            margin: 40px 0 20px;
+            font-size: 1.8rem;
+            margin: 30px 0 15px;
         }
 
         .reasons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-bottom: 50px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 40px;
         }
 
         .reason-item {
             background: white;
-            padding: 15px 20px;
+            padding: 15px;
             border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.03);
             font-weight: 600;
         }
 
-        /* Counter Section */
         .counter-section {
             background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
             color: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 15px;
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
-        /* Dream Section */
         .dream-section {
             background: #fff;
-            padding: 30px;
+            padding: 25px;
             border-radius: 15px;
             text-align: center;
             border: 2px dashed var(--secondary-color);
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
-        .dream-section h3 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-
-        /* Long Message */
         .long-message {
             background: white;
-            padding: 35px;
+            padding: 25px;
             border-radius: 15px;
             line-height: 2;
-            font-size: 1.1rem;
+            font-size: 1rem;
             box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             white-space: pre-line;
         }
 
-        /* Secret Button */
         .secret-btn-container {
             text-align: center;
-            margin: 30px 0 60px;
+            margin: 25px 0 40px;
         }
 
         .secret-btn {
-            background: #eee;
-            color: #777;
+            background: #e0e0e0;
+            color: #555;
             border: none;
-            padding: 8px 16px;
+            padding: 10px 20px;
             border-radius: 20px;
             font-size: 0.85rem;
             cursor: pointer;
-            transition: all 0.3s;
         }
 
-        .secret-btn:hover {
-            background: #ddd;
-            color: #333;
-        }
-
-        /* Ending Section */
-        .end-trigger-container {
-            text-align: center;
-            margin-top: 50px;
-        }
-
-        /* ------------------ Screen 4: Final White Screen ------------------ */
+        /* ------------------ Screen 4: Final Screen ------------------ */
         #final-screen {
             display: none;
             position: fixed;
@@ -330,7 +296,7 @@
             position: absolute;
             background-color: #ffb7c5;
             border-radius: 150% 0 150% 0;
-            animation: fall var(--duration) linear infinite;
+            animation: fall 5s linear infinite;
             z-index: 2001;
         }
 
@@ -346,63 +312,50 @@
         }
 
         .final-title {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             color: var(--primary-color);
             font-family: 'Reem Kufi', sans-serif;
             margin-bottom: 15px;
         }
 
         .final-subtitle {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             color: #555;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .btn-reveal {
             padding: 12px 35px;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             background-color: var(--primary-color);
             color: white;
             border: none;
             border-radius: 25px;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255,75,114,0.3);
-            transition: transform 0.2s;
-        }
-
-        .btn-reveal:hover {
-            transform: scale(1.05);
         }
 
         .final-wish {
             display: none;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: var(--primary-color);
             margin-top: 25px;
             line-height: 1.8;
-            animation: fadeIn 1.5s forwards;
+            animation: fadeIn 1s forwards;
         }
 
         .final-signature {
             display: none;
-            margin-top: 40px;
+            margin-top: 35px;
             font-size: 1.1rem;
             color: #777;
-            animation: fadeIn 1.5s forwards 1s;
+            animation: fadeIn 1s forwards 0.5s;
         }
 
-        /* Animations */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10deg); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Modal / Alert for Secret Button */
         .modal {
             display: none;
             position: fixed;
@@ -410,25 +363,24 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.6);
             z-index: 3000;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
         .modal-content {
             background: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 15px;
-            max-width: 400px;
+            max-width: 350px;
             text-align: center;
-            position: relative;
-            animation: fadeIn 0.3s forwards;
         }
 
         .close-modal {
-            margin-top: 20px;
-            padding: 8px 20px;
+            margin-top: 15px;
+            padding: 8px 25px;
             background: var(--primary-color);
             color: white;
             border: none;
@@ -445,24 +397,23 @@
         <p class="fade-text">
             "في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️
         </p>
-        <button class="btn-intro" onclick="goToPassword()">✨ افتح هديتك ✨</button>
+        <button class="btn-intro" id="btnIntro">✨ افتح هديتك ✨</button>
     </div>
 
     <!-- 2. Password Screen -->
-    <div id="password-screen" style="display: none;">
+    <div id="password-screen">
         <div id="hearts-container"></div>
         <div class="card-password">
             <h2>يا باباتي... 💌</h2>
             <p>في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...</p>
-            <input type="password" id="passwordInput" class="password-input" placeholder="كلمة السر...">
-            <button class="btn-main" onclick="checkPassword()">💗 افتح قلبي</button>
+            <input type="text" id="passwordInput" class="password-input" placeholder="أدخل كلمة السر...">
+            <button class="btn-main" id="btnCheckPass">💗 افتح قلبي</button>
             <p id="errorMsg" class="error-msg">كلمة السر غير صحيحة، حاول مرة ثانية! ❌</p>
         </div>
     </div>
 
     <!-- 3. Main Content -->
     <div id="main-content">
-        <!-- Envelope Header Message -->
         <div class="envelope-wrapper">
             <h2 style="color: var(--primary-color); margin-bottom: 10px;">مرحبا حمودي... 🤍</h2>
             <p style="line-height: 1.8; color: #555;">
@@ -470,31 +421,14 @@
             </p>
         </div>
 
-        <!-- Quote Cards Section -->
         <div class="cards-container">
-            <div class="quote-card">
-                <span>📍</span>
-                <div>لو كانت المسافات بتحكي... كانت قالتلك قديش بنوتك مشتاقتلك كل يوم.</div>
-            </div>
-            <div class="quote-card">
-                <span>🌅</span>
-                <div>يمكن ما فيني شوفك كل يوم... بس كل يوم بشوفك بقلبي.</div>
-            </div>
-            <div class="quote-card">
-                <span>👑</span>
-                <div>كل ما ناديتني (بنوتي)... بحس إني ملكت الدنيا كلها.</div>
-            </div>
-            <div class="quote-card">
-                <span>🌸</span>
-                <div>إنت مو نصيبي وبس... إنت دعائي يلي استجابو ربي.</div>
-            </div>
-            <div class="quote-card">
-                <span>🫂</span>
-                <div>قديش نفسي أترك كل هالمسافات... وأركض لعندك بدون ما قول ولا كلمة... وأضل بحضنك وبس.</div>
-            </div>
+            <div class="quote-card"><span>📍</span><div>لو كانت المسافات بتحكي... كانت قالتلك قديش بنوتك مشتاقتلك كل يوم.</div></div>
+            <div class="quote-card"><span>🌅</span><div>يمكن ما فيني شوفك كل يوم... بس كل يوم بشوفك بقلبي.</div></div>
+            <div class="quote-card"><span>👑</span><div>كل ما ناديتني (بنوتي)... بحس إني ملكت الدنيا كلها.</div></div>
+            <div class="quote-card"><span>🌸</span><div>إنت مو نصيبي وبس... إنت دعائي يلي استجابو ربي.</div></div>
+            <div class="quote-card"><span>🫂</span><div>قديش نفسي أترك كل هالمسافات... وأركض لعندك بدون ما قول ولا كلمة... وأضل بحضنك وبس.</div></div>
         </div>
 
-        <!-- Why I Love You Section -->
         <h2 class="section-title">ليش بحبك؟</h2>
         <div class="reasons-grid">
             <div class="reason-item">❤️ لأنك بتحسسني بالأمان.</div>
@@ -505,24 +439,21 @@
             <div class="reason-item">❤️ لأنك بيتي حتى لو بينا آلاف الكيلومترات.</div>
         </div>
 
-        <!-- Counter Section -->
         <div class="counter-section">
-            <p style="font-size: 1.3rem; font-weight: bold;">
+            <p style="font-size: 1.2rem; font-weight: bold;">
                 من يوم ما دخلت حياتي... وأنا كل يوم بحبك أكتر. ❤️
             </p>
         </div>
 
-        <!-- Dream Section -->
         <div class="dream-section">
-            <h3>💍 حلمي...</h3>
-            <p style="font-size: 1.1rem; color: #444;">
+            <h3 style="color: var(--primary-color); margin-bottom: 8px;">💍 حلمي...</h3>
+            <p style="font-size: 1rem; color: #444;">
                 إنو يجي اليوم... يلي افتح فيه عيوني... وألاقيك قدامي... مو ورا شاشة.
             </p>
         </div>
 
-        <!-- Long Message Section -->
         <div class="long-message">
- قلوبي حمودي ...
+قلوبي حمودي ...
 بعرف إنو خمس سنين مو شوي... وكل يوم مرق كان فيه اشتياق.
 بس ولا مرة حسيت إنو المسافة خلت حبي يقل... بالعكس... كل يوم كنت بحبك أكتر من اليوم اللي قبله.
 شكراً لأنك كنت الأمان... والحنية... والضحكة... وكل الأشياء الحلوة بحياتي.
@@ -531,24 +462,22 @@
 بحبك يا باباتي... حب ما بينوصف... والله يديمك إلي العمر كله. ❤️
         </div>
 
-        <!-- Secret Button Section -->
         <div class="secret-btn-container">
-            <button class="secret-btn" onclick="openSecret()">ممنوع تضغط هون 😒</button>
+            <button class="secret-btn" id="btnSecret">ممنوع تضغط هون 😒</button>
         </div>
 
-        <!-- Ending Trigger -->
-        <div class="end-trigger-container">
-            <button class="btn-main" style="max-width: 300px; margin: 0 auto; display: block;" onclick="goToFinalScreen()">التالي... ✨</button>
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn-main" id="btnToFinal" style="max-width: 250px;">التالي... ✨</button>
         </div>
     </div>
 
-    <!-- 4. Final White Screen -->
+    <!-- 4. Final Screen -->
     <div id="final-screen">
         <div id="petals-container"></div>
         <div class="final-content">
             <h1 class="final-title">باباتي...</h1>
             <p class="final-subtitle">بتعرف شو أكتر شي بتمناه؟</p>
-            <button class="btn-reveal" id="revealBtn" onclick="revealWish()">اضغط هون 🤍</button>
+            <button class="btn-reveal" id="btnRevealWish">اضغط هون 🤍</button>
             
             <div id="finalWish" class="final-wish">
                 إنو أول حضن بينا... يعوض كل هالخمس سنين اشتياق. 🥹❤️
@@ -560,79 +489,102 @@
         </div>
     </div>
 
-    <!-- Modal for Secret Button -->
+    <!-- Modal for Secret -->
     <div id="secretModal" class="modal">
         <div class="modal-content">
-            <p style="font-size: 1.2rem; line-height: 1.6; color: #333;">
+            <p style="font-size: 1.1rem; line-height: 1.6; color: #333;">
                 ههههه بعرفك فضولي 😂❤️<br><br>
                 بس كنت بدي قلك شغلة أخيرة...<br>
                 إذا رجعت فيني الدنيا ألف مرة...<br>
                 كل مرة رح اختارك إنت... يا باباتي. 🤍
             </p>
-            <button class="close-modal" onclick="closeSecret()">حبك ❤️</button>
+            <button class="close-modal" id="btnCloseSecret">حبك ❤️</button>
         </div>
     </div>
 
     <script>
-        // Create Stars for Intro Screen
-        const starsContainer = document.getElementById('stars-container');
-        for (let i = 0; i < 60; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            star.style.width = `${Math.random() * 3 + 1}px`;
-            star.style.height = star.style.width;
-            star.style.top = `${Math.random() * 100}vh`;
-            star.style.left = `${Math.random() * 100}vw`;
-            star.style.setProperty('--duration', `${Math.random() * 3 + 1.5}s`);
-            starsContainer.appendChild(star);
-        }
-
-        // Create Floating Hearts for Password Screen
-        const heartsContainer = document.getElementById('hearts-container');
-        for (let i = 0; i < 15; i++) {
-            const heart = document.createElement('div');
-            heart.className = 'floating-heart';
-            heart.innerHTML = '💗';
-            heart.style.left = `${Math.random() * 100}vw`;
-            heart.style.animationDelay = `${Math.random() * 5}s`;
-            heart.style.fontSize = `${Math.random() * 15 + 15}px`;
-            heartsContainer.appendChild(heart);
-        }
-
-        // Navigation Functions
-        function goToPassword() {
-            const intro = document.getElementById('intro-screen');
-            intro.style.opacity = '0';
-            setTimeout(() => {
-                intro.style.display = 'none';
-                document.getElementById('password-screen').style.display = 'flex';
-            }, 1000);
-        }
-
-        function checkPassword() {
-            const input = document.getElementById('passwordInput').value.trim();
-            // Checking exact password or lowercased version for ease
-            if (input === "My leo M" || input === "my leo m") {
-                document.getElementById('password-screen').style.display = 'none';
-                document.getElementById('main-content').style.display = 'block';
-                window.scrollTo(0, 0);
-            } else {
-                document.getElementById('errorMsg').style.display = 'block';
+        // DOM Elements
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // Generate Stars
+            const starsContainer = document.getElementById('stars-container');
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.top = (Math.random() * 100) + 'vh';
+                star.style.left = (Math.random() * 100) + 'vw';
+                starsContainer.appendChild(star);
             }
-        }
 
-        // Secret Button Modal
-        function openSecret() {
-            document.getElementById('secretModal').style.display = 'flex';
-        }
+            // Generate Hearts
+            const heartsContainer = document.getElementById('hearts-container');
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '💗';
+                heart.style.left = (Math.random() * 100) + 'vw';
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+                heartsContainer.appendChild(heart);
+            }
 
-        function closeSecret() {
-            document.getElementById('secretModal').style.display = 'none';
-        }
+            // Event Listeners
+            document.getElementById('btnIntro').addEventListener('click', function() {
+                document.getElementById('intro-screen').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('intro-screen').style.display = 'none';
+                    document.getElementById('password-screen').style.display = 'flex';
+                }, 800);
+            });
 
-        // Final Screen & Petals
-        function goToFinalScreen() {
-            document<!DOCTYPE html>
+            document.getElementById('btnCheckPass').addEventListener('click', function() {
+                const val = document.getElementById('passwordInput').value.trim().toLowerCase();
+                if (val === "my leo m") {
+                    document.getElementById('password-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    window.scrollTo(0, 0);
+                } else {
+                    document.getElementById('errorMsg').style.display = 'block';
+                }
+            });
+
+            document.getElementById('btnSecret').addEventListener('click', function() {
+                document.getElementById('secretModal').style.display = 'flex';
+            });
+
+            document.getElementById('btnCloseSecret').addEventListener('click', function() {
+                document.getElementById('secretModal').style.display = 'none';
+            });
+
+            document.getElementById('btnToFinal').addEventListener('click', function() {
+                document.getElementById('main-content').style.display = 'none';
+                document.getElementById('final-screen').style.display = 'flex';
+
+                // Petals
+                const petalsContainer = document.getElementById('petals-container');
+                for (let i = 0; i < 20; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.style.width = (Math.random() * 10 + 8) + 'px';
+                    petal.style.height = (Math.random() * 12 + 10) + 'px';
+                    petal.style.left = (Math.random() * 100) + 'vw';
+                    petal.style.animationDelay = (Math.random() * 4) + 's';
+                    petalsContainer.appendChild(petal);
+                }
+            });
+
+            document.getElementById('btnRevealWish').addEventListener('click', function() {
+                this.style.display = 'none';
+                document.getElementById('finalWish').style.display = 'block';
+                document.getElementById('finalSignature').style.display = 'block';
+            });
+
+        });
+    </script>
+</body>
+                </html>
+                <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -676,14 +628,14 @@
             align-items: center;
             text-align: center;
             padding: 20px;
-            transition: opacity 1s ease;
+            transition: opacity 0.8s ease, visibility 0.8s;
         }
 
         .star {
             position: absolute;
             background-color: white;
             border-radius: 50%;
-            animation: twinkle var(--duration) infinite ease-in-out;
+            animation: twinkle 2s infinite ease-in-out;
         }
 
         @keyframes twinkle {
@@ -693,30 +645,28 @@
 
         .fade-text {
             color: #ffffff;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             max-width: 600px;
             line-height: 1.8;
-            opacity: 0;
-            animation: fadeIn 3s forwards 1s;
+            margin-bottom: 25px;
+            animation: fadeIn 1.5s ease-in;
         }
 
         .btn-intro {
-            margin-top: 30px;
-            padding: 12px 30px;
+            padding: 14px 32px;
             font-size: 1.2rem;
             background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
             color: white;
             border: none;
             border-radius: 30px;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(255, 75, 114, 0.5);
-            opacity: 0;
-            animation: fadeIn 2s forwards 3.5s;
-            transition: transform 0.3s;
+            box-shadow: 0 0 15px rgba(255, 75, 114, 0.6);
+            transition: transform 0.2s;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .btn-intro:hover {
-            transform: scale(1.05);
+        .btn-intro:active {
+            transform: scale(0.95);
         }
 
         /* ------------------ Screen 2: Password Screen ------------------ */
@@ -728,7 +678,7 @@
             height: 100vh;
             background: linear-gradient(135deg, #fde8ed 0%, #fbcfe8 100%);
             z-index: 900;
-            display: flex;
+            display: none;
             justify-content: center;
             align-items: center;
             flex-direction: column;
@@ -749,10 +699,10 @@
         }
 
         .card-password {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 25px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
             text-align: center;
             max-width: 400px;
             width: 100%;
@@ -768,7 +718,7 @@
         }
 
         .card-password p {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             color: #666;
             font-size: 0.95rem;
         }
@@ -782,7 +732,6 @@
             font-size: 1.1rem;
             outline: none;
             margin-bottom: 15px;
-            transition: border 0.3s;
         }
 
         .password-input:focus {
@@ -798,18 +747,14 @@
             border-radius: 10px;
             font-size: 1.1rem;
             cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .btn-main:hover {
-            background-color: #e03e61;
         }
 
         .error-msg {
-            color: red;
-            font-size: 0.85rem;
-            margin-top: 10px;
+            color: #e63946;
+            font-size: 0.9rem;
+            margin-top: 12px;
             display: none;
+            font-weight: bold;
         }
 
         /* ------------------ Screen 3: Main Content ------------------ */
@@ -817,133 +762,106 @@
             display: none;
             max-width: 700px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 30px 20px;
         }
 
         .envelope-wrapper {
             background: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 15px;
             text-align: center;
             box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
-            animation: slideDown 1s ease;
+            margin-bottom: 30px;
         }
 
         .cards-container {
             display: flex;
             flex-direction: column;
-            gap: 20px;
-            margin-bottom: 50px;
+            gap: 15px;
+            margin-bottom: 40px;
         }
 
         .quote-card {
             background: white;
-            padding: 25px;
+            padding: 20px;
             border-radius: 15px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.03);
             border-right: 5px solid var(--primary-color);
-            font-size: 1.1rem;
+            font-size: 1rem;
             line-height: 1.6;
             display: flex;
             align-items: center;
             gap: 15px;
         }
 
-        .quote-card span {
-            font-size: 1.5rem;
-        }
-
-        /* Reasons Section */
         .section-title {
             text-align: center;
             color: var(--primary-color);
             font-family: 'Reem Kufi', sans-serif;
-            font-size: 2rem;
-            margin: 40px 0 20px;
+            font-size: 1.8rem;
+            margin: 30px 0 15px;
         }
 
         .reasons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-bottom: 50px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 40px;
         }
 
         .reason-item {
             background: white;
-            padding: 15px 20px;
+            padding: 15px;
             border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.03);
             font-weight: 600;
         }
 
-        /* Counter Section */
         .counter-section {
             background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
             color: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 15px;
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
-        /* Dream Section */
         .dream-section {
             background: #fff;
-            padding: 30px;
+            padding: 25px;
             border-radius: 15px;
             text-align: center;
             border: 2px dashed var(--secondary-color);
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
-        .dream-section h3 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-
-        /* Long Message */
         .long-message {
             background: white;
-            padding: 35px;
+            padding: 25px;
             border-radius: 15px;
             line-height: 2;
-            font-size: 1.1rem;
+            font-size: 1rem;
             box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             white-space: pre-line;
         }
 
-        /* Secret Button */
         .secret-btn-container {
             text-align: center;
-            margin: 30px 0 60px;
+            margin: 25px 0 40px;
         }
 
         .secret-btn {
-            background: #eee;
-            color: #777;
+            background: #e0e0e0;
+            color: #555;
             border: none;
-            padding: 8px 16px;
+            padding: 10px 20px;
             border-radius: 20px;
             font-size: 0.85rem;
             cursor: pointer;
-            transition: all 0.3s;
         }
 
-        .secret-btn:hover {
-            background: #ddd;
-            color: #333;
-        }
-
-        /* Ending Section */
-        .end-trigger-container {
-            text-align: center;
-            margin-top: 50px;
-        }
-
-        /* ------------------ Screen 4: Final White Screen ------------------ */
+        /* ------------------ Screen 4: Final Screen ------------------ */
         #final-screen {
             display: none;
             position: fixed;
@@ -964,7 +882,7 @@
             position: absolute;
             background-color: #ffb7c5;
             border-radius: 150% 0 150% 0;
-            animation: fall var(--duration) linear infinite;
+            animation: fall 5s linear infinite;
             z-index: 2001;
         }
 
@@ -980,671 +898,50 @@
         }
 
         .final-title {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             color: var(--primary-color);
             font-family: 'Reem Kufi', sans-serif;
             margin-bottom: 15px;
         }
 
         .final-subtitle {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             color: #555;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .btn-reveal {
             padding: 12px 35px;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             background-color: var(--primary-color);
             color: white;
             border: none;
             border-radius: 25px;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255,75,114,0.3);
-            transition: transform 0.2s;
-        }
-
-        .btn-reveal:hover {
-            transform: scale(1.05);
         }
 
         .final-wish {
             display: none;
-            font-size: 1.5rem;
-            color: var(--primary-color);
-            margin-top: 25px;
-            line-height: 1.8;
-            animation: fadeIn 1.5s forwards;
-        }
-
-        .final-signature {
-            display: none;
-            margin-top: 40px;
-            font-size: 1.1rem;
-            color: #777;
-            animation: fadeIn 1.5s forwards 1s;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10deg); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Modal / Alert for Secret Button */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0,0,0,0.5);
-            z-index: 3000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            max-width: 400px;
-            text-align: center;
-            position: relative;
-            animation: fadeIn 0.3s forwards;
-        }
-
-        .close-modal {
-            margin-top: 20px;
-            padding: 8px 20px;
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
-</head>
-<body>
-
-    <!-- 1. Intro Screen -->
-    <div id="intro-screen">
-        <div id="stars-container"></div>
-        <p class="fade-text">
-            "في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️
-        </p>
-        <button class="btn-intro" onclick="goToPassword()">✨ افتح هديتك ✨</button>
-    </div>
-
-    <!-- 2. Password Screen -->
-    <div id="password-screen" style="display: none;">
-        <div id="hearts-container"></div>
-        <div class="card-password">
-            <h2>يا باباتي... 💌</h2>
-            <p>في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...</p>
-            <input type="password" id="passwordInput" class="password-input" placeholder="كلمة السر...">
-            <button class="btn-main" onclick="checkPassword()">💗 افتح قلبي</button>
-            <p id="errorMsg" class="error-msg">كلمة السر غير صحيحة، حاول مرة ثانية! ❌</p>
-        </div>
-    </div>
-
-    <!-- 3. Main Content -->
-    <div id="main-content">
-        <!-- Envelope Header Message -->
-        <div class="envelope-wrapper">
-            <h2 style="color: var(--primary-color); margin-bottom: 10px;">مرحبا حمودي... 🤍</h2>
-            <p style="line-height: 1.8; color: #555;">
-                إذا عم تقرا هالكلمات... فأكيد بنوتك مشتاقتلك قد الدنيا... وعملتلك هالهدية لأنك أغلى إنسان بحياتي.
-            </p>
-        </div>
-
-        <!-- Quote Cards Section -->
-        <div class="cards-container">
-            <div class="quote-card">
-                <span>📍</span>
-                <div>لو كانت المسافات بتحكي... كانت قالتلك قديش بنوتك مشتاقتلك كل يوم.</div>
-            </div>
-            <div class="quote-card">
-                <span>🌅</span>
-                <div>يمكن ما فيني شوفك كل يوم... بس كل يوم بشوفك بقلبي.</div>
-            </div>
-            <div class="quote-card">
-                <span>👑</span>
-                <div>كل ما ناديتني (بنوتي)... بحس إني ملكت الدنيا كلها.</div>
-            </div>
-            <div class="quote-card">
-                <span>🌸</span>
-                <div>إنت مو نصيبي وبس... إنت دعائي يلي استجابو ربي.</div>
-            </div>
-            <div class="quote-card">
-                <span>🫂</span>
-                <div>قديش نفسي أترك كل هالمسافات... وأركض لعندك بدون ما قول ولا كلمة... وأضل بحضنك وبس.</div>
-            </div>
-        </div>
-
-        <!-- Why I Love You Section -->
-        <h2 class="section-title">ليش بحبك؟</h2>
-        <div class="reasons-grid">
-            <div class="reason-item">❤️ لأنك بتحسسني بالأمان.</div>
-            <div class="reason-item">❤️ لأنك بتسمعني.</div>
-            <div class="reason-item">❤️ لأنك بتضحكني.</div>
-            <div class="reason-item">❤️ لأنك بتحبني متل ما أنا.</div>
-            <div class="reason-item">❤️ لأنك سندي.</div>
-            <div class="reason-item">❤️ لأنك بيتي حتى لو بينا آلاف الكيلومترات.</div>
-        </div>
-
-        <!-- Counter Section -->
-        <div class="counter-section">
-            <p style="font-size: 1.3rem; font-weight: bold;">
-                من يوم ما دخلت حياتي... وأنا كل يوم بحبك أكتر. ❤️
-            </p>
-        </div>
-
-        <!-- Dream Section -->
-        <div class="dream-section">
-            <h3>💍 حلمي...</h3>
-            <p style="font-size: 1.1rem; color: #444;">
-                إنو يجي اليوم... يلي افتح فيه عيوني... وألاقيك قدامي... مو ورا شاشة.
-            </p>
-        </div>
-
-        <!-- Long Message Section -->
-        <div class="long-message">
- قلوبي حمودي ...
-بعرف إنو خمس سنين مو شوي... وكل يوم مرق كان فيه اشتياق.
-بس ولا مرة حسيت إنو المسافة خلت حبي يقل... بالعكس... كل يوم كنت بحبك أكتر من اليوم اللي قبله.
-شكراً لأنك كنت الأمان... والحنية... والضحكة... وكل الأشياء الحلوة بحياتي.
-يمكن أنا بالمغرب... وإنت بسوريا... بس قلبي من أول يوم اختار يكون عندك.
-وإذا سألتني شو أكبر أمنية عندي... رح قلك... أشوفك... وأحضنك... وأقلك هالحكي كله وأنا عم طالع بعيونك.
-بحبك يا باباتي... حب ما بينوصف... والله يديمك إلي العمر كله. ❤️
-        </div>
-
-        <!-- Secret Button Section -->
-        <div class="secret-btn-container">
-            <button class="secret-btn" onclick="openSecret()">ممنوع تضغط هون 😒</button>
-        </div>
-
-        <!-- Ending Trigger -->
-        <div class="end-trigger-container">
-            <button class="btn-main" style="max-width: 300px; margin: 0 auto; display: block;" onclick="goToFinalScreen()">التالي... ✨</button>
-        </div>
-    </div>
-
-    <!-- 4. Final White Screen -->
-    <div id="final-screen">
-        <div id="petals-container"></div>
-        <div class="final-content">
-            <h1 class="final-title">باباتي...</h1>
-            <p class="final-subtitle">بتعرف شو أكتر شي بتمناه؟</p>
-            <button class="btn-reveal" id="revealBtn" onclick="revealWish()">اضغط هون 🤍</button>
-            
-            <div id="finalWish" class="final-wish">
-                إنو أول حضن بينا... يعوض كل هالخمس سنين اشتياق. 🥹❤️
-            </div>
-            
-            <div id="finalSignature" class="final-signature">
-                بحبك للأبد... من بنوتك
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal for Secret Button -->
-    <div id="secretModal" class="modal">
-        <div class="modal-content">
-            <p style="font-size: 1.2rem; line-height: 1.6; color: #333;">
-                ههههه بعرفك فضولي 😂❤️<br><br>
-                بس كنت بدي قلك شغلة أخيرة...<br>
-                إذا رجعت فيني الدنيا ألف مرة...<br>
-                كل مرة رح اختارك إنت... يا باباتي. 🤍
-            </p>
-            <button class="close-modal" onclick="closeSecret()">حبك ❤️</button>
-        </div>
-    </div>
-
-    <script>
-        // Create Stars for Intro Screen
-        const starsContainer = document.getElementById('stars-container');
-        for (let i = 0; i < 60; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            star.style.width = `${Math.random() * 3 + 1}px`;
-            star.style.height = star.style.width;
-            star.style.top = `${Math.random() * 100}vh`;
-            star.style.left = `${Math.random() * 100}vw`;
-            star.style.setProperty('--duration', `${Math.random() * 3 + 1.5}s`);
-            starsContainer.appendChild(star);
-        }
-
-        // Create Floating Hearts for Password Screen
-        const heartsContainer = document.getElementById('hearts-container');
-        for (let i = 0; i < 15; i++) {
-            const heart = document.createElement('div');
-            heart.className = 'floating-heart';
-            heart.innerHTML = '💗';
-            heart.style.left = `${Math.random() * 100}vw`;
-            heart.style.animationDelay = `${Math.random() * 5}s`;
-            heart.style.fontSize = `${Math.random() * 15 + 15}px`;
-            heartsContainer.appendChild(heart);
-        }
-
-        // Navigation Functions
-        function goToPassword() {
-            const intro = document.getElementById('intro-screen');
-            intro.style.opacity = '0';
-            setTimeout(() => {
-                intro.style.display = 'none';
-                document.getElementById('password-screen').style.display = 'flex';
-            }, 1000);<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إلى باباتي 🤍</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #ff4b72;
-            --secondary-color: #ff85a1;
-            --bg-pink: #fde8ed;
-            --dark-bg: #0b0c10;
-            --text-color: #4a4a4a;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-pink);
-            color: var(--text-color);
-            overflow-x: hidden;
-        }
-
-        /* ------------------ Screen 1: Intro Stars ------------------ */
-        #intro-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: var(--dark-bg);
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-            transition: opacity 1s ease;
-        }
-
-        .star {
-            position: absolute;
-            background-color: white;
-            border-radius: 50%;
-            animation: twinkle var(--duration) infinite ease-in-out;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); }
-        }
-
-        .fade-text {
-            color: #ffffff;
             font-size: 1.4rem;
-            max-width: 600px;
-            line-height: 1.8;
-            opacity: 0;
-            animation: fadeIn 3s forwards 1s;
-        }
-
-        .btn-intro {
-            margin-top: 30px;
-            padding: 12px 30px;
-            font-size: 1.2rem;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            border: none;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 0 15px rgba(255, 75, 114, 0.5);
-            opacity: 0;
-            animation: fadeIn 2s forwards 3.5s;
-            transition: transform 0.3s;
-        }
-
-        .btn-intro:hover {
-            transform: scale(1.05);
-        }
-
-        /* ------------------ Screen 2: Password Screen ------------------ */
-        #password-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: linear-gradient(135deg, #fde8ed 0%, #fbcfe8 100%);
-            z-index: 900;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            padding: 20px;
-        }
-
-        .floating-heart {
-            position: absolute;
-            color: rgba(255, 75, 114, 0.3);
-            font-size: 20px;
-            animation: floatUp 6s infinite linear;
-            z-index: 0;
-        }
-
-        @keyframes floatUp {
-            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-        }
-
-        .card-password {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 40px 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            text-align: center;
-            max-width: 400px;
-            width: 100%;
-            position: relative;
-            z-index: 10;
-        }
-
-        .card-password h2 {
-            font-family: 'Reem Kufi', sans-serif;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-size: 2rem;
-        }
-
-        .card-password p {
-            margin-bottom: 25px;
-            color: #666;
-            font-size: 0.95rem;
-        }
-
-        .password-input {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ffd1dc;
-            border-radius: 10px;
-            text-align: center;
-            font-size: 1.1rem;
-            outline: none;
-            margin-bottom: 15px;
-            transition: border 0.3s;
-        }
-
-        .password-input:focus {
-            border-color: var(--primary-color);
-        }
-
-        .btn-main {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .btn-main:hover {
-            background-color: #e03e61;
-        }
-
-        .error-msg {
-            color: red;
-            font-size: 0.85rem;
-            margin-top: 10px;
-            display: none;
-        }
-
-        /* ------------------ Screen 3: Main Content ------------------ */
-        #main-content {
-            display: none;
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        .envelope-wrapper {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
-            animation: slideDown 1s ease;
-        }
-
-        .cards-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-bottom: 50px;
-        }
-
-        .quote-card {
-            background: white;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-            border-right: 5px solid var(--primary-color);
-            font-size: 1.1rem;
-            line-height: 1.6;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .quote-card span {
-            font-size: 1.5rem;
-        }
-
-        /* Reasons Section */
-        .section-title {
-            text-align: center;
-            color: var(--primary-color);
-            font-family: 'Reem Kufi', sans-serif;
-            font-size: 2rem;
-            margin: 40px 0 20px;
-        }
-
-        .reasons-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-bottom: 50px;
-        }
-
-        .reason-item {
-            background: white;
-            padding: 15px 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-            font-weight: 600;
-        }
-
-        /* Counter Section */
-        .counter-section {
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        /* Dream Section */
-        .dream-section {
-            background: #fff;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            border: 2px dashed var(--secondary-color);
-            margin-bottom: 50px;
-        }
-
-        .dream-section h3 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-
-        /* Long Message */
-        .long-message {
-            background: white;
-            padding: 35px;
-            border-radius: 15px;
-            line-height: 2;
-            font-size: 1.1rem;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
-            white-space: pre-line;
-        }
-
-        /* Secret Button */
-        .secret-btn-container {
-            text-align: center;
-            margin: 30px 0 60px;
-        }
-
-        .secret-btn {
-            background: #eee;
-            color: #777;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .secret-btn:hover {
-            background: #ddd;
-            color: #333;
-        }
-
-        /* Ending Section */
-        .end-trigger-container {
-            text-align: center;
-            margin-top: 50px;
-        }
-
-        /* ------------------ Screen 4: Final White Screen ------------------ */
-        #final-screen {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: #ffffff;
-            z-index: 2000;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .petal {
-            position: absolute;
-            background-color: #ffb7c5;
-            border-radius: 150% 0 150% 0;
-            animation: fall var(--duration) linear infinite;
-            z-index: 2001;
-        }
-
-        @keyframes fall {
-            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
-        }
-
-        .final-content {
-            position: relative;
-            z-index: 2002;
-            max-width: 500px;
-        }
-
-        .final-title {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            font-family: 'Reem Kufi', sans-serif;
-            margin-bottom: 15px;
-        }
-
-        .final-subtitle {
-            font-size: 1.3rem;
-            color: #555;
-            margin-bottom: 30px;
-        }
-
-        .btn-reveal {
-            padding: 12px 35px;
-            font-size: 1.2rem;
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255,75,114,0.3);
-            transition: transform 0.2s;
-        }
-
-        .btn-reveal:hover {
-            transform: scale(1.05);
-        }
-
-        .final-wish {
-            display: none;
-            font-size: 1.5rem;
             color: var(--primary-color);
             margin-top: 25px;
             line-height: 1.8;
-            animation: fadeIn 1.5s forwards;
+            animation: fadeIn 1s forwards;
         }
 
         .final-signature {
             display: none;
-            margin-top: 40px;
+            margin-top: 35px;
             font-size: 1.1rem;
             color: #777;
-            animation: fadeIn 1.5s forwards 1s;
+            animation: fadeIn 1s forwards 0.5s;
         }
 
-        /* Animations */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10deg); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Modal / Alert for Secret Button */
         .modal {
             display: none;
             position: fixed;
@@ -1652,25 +949,24 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.6);
             z-index: 3000;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
 
         .modal-content {
             background: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 15px;
-            max-width: 400px;
+            max-width: 350px;
             text-align: center;
-            position: relative;
-            animation: fadeIn 0.3s forwards;
         }
 
         .close-modal {
-            margin-top: 20px;
-            padding: 8px 20px;
+            margin-top: 15px;
+            padding: 8px 25px;
             background: var(--primary-color);
             color: white;
             border: none;
@@ -1687,24 +983,23 @@
         <p class="fade-text">
             "في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️
         </p>
-        <button class="btn-intro" onclick="goToPassword()">✨ افتح هديتك ✨</button>
+        <button class="btn-intro" id="btnIntro">✨ افتح هديتك ✨</button>
     </div>
 
     <!-- 2. Password Screen -->
-    <div id="password-screen" style="display: none;">
+    <div id="password-screen">
         <div id="hearts-container"></div>
         <div class="card-password">
             <h2>يا باباتي... 💌</h2>
             <p>في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...</p>
-            <input type="password" id="passwordInput" class="password-input" placeholder="كلمة السر...">
-            <button class="btn-main" onclick="checkPassword()">💗 افتح قلبي</button>
+            <input type="text" id="passwordInput" class="password-input" placeholder="أدخل كلمة السر...">
+            <button class="btn-main" id="btnCheckPass">💗 افتح قلبي</button>
             <p id="errorMsg" class="error-msg">كلمة السر غير صحيحة، حاول مرة ثانية! ❌</p>
         </div>
     </div>
 
     <!-- 3. Main Content -->
     <div id="main-content">
-        <!-- Envelope Header Message -->
         <div class="envelope-wrapper">
             <h2 style="color: var(--primary-color); margin-bottom: 10px;">مرحبا حمودي... 🤍</h2>
             <p style="line-height: 1.8; color: #555;">
@@ -1712,31 +1007,14 @@
             </p>
         </div>
 
-        <!-- Quote Cards Section -->
         <div class="cards-container">
-            <div class="quote-card">
-                <span>📍</span>
-                <div>لو كانت المسافات بتحكي... كانت قالتلك قديش بنوتك مشتاقتلك كل يوم.</div>
-            </div>
-            <div class="quote-card">
-                <span>🌅</span>
-                <div>يمكن ما فيني شوفك كل يوم... بس كل يوم بشوفك بقلبي.</div>
-            </div>
-            <div class="quote-card">
-                <span>👑</span>
-                <div>كل ما ناديتني (بنوتي)... بحس إني ملكت الدنيا كلها.</div>
-            </div>
-            <div class="quote-card">
-                <span>🌸</span>
-                <div>إنت مو نصيبي وبس... إنت دعائي يلي استجابو ربي.</div>
-            </div>
-            <div class="quote-card">
-                <span>🫂</span>
-                <div>قديش نفسي أترك كل هالمسافات... وأركض لعندك بدون ما قول ولا كلمة... وأضل بحضنك وبس.</div>
-            </div>
+            <div class="quote-card"><span>📍</span><div>لو كانت المسافات بتحكي... كانت قالتلك قديش بنوتك مشتاقتلك كل يوم.</div></div>
+            <div class="quote-card"><span>🌅</span><div>يمكن ما فيني شوفك كل يوم... بس كل يوم بشوفك بقلبي.</div></div>
+            <div class="quote-card"><span>👑</span><div>كل ما ناديتني (بنوتي)... بحس إني ملكت الدنيا كلها.</div></div>
+            <div class="quote-card"><span>🌸</span><div>إنت مو نصيبي وبس... إنت دعائي يلي استجابو ربي.</div></div>
+            <div class="quote-card"><span>🫂</span><div>قديش نفسي أترك كل هالمسافات... وأركض لعندك بدون ما قول ولا كلمة... وأضل بحضنك وبس.</div></div>
         </div>
 
-        <!-- Why I Love You Section -->
         <h2 class="section-title">ليش بحبك؟</h2>
         <div class="reasons-grid">
             <div class="reason-item">❤️ لأنك بتحسسني بالأمان.</div>
@@ -1747,24 +1025,21 @@
             <div class="reason-item">❤️ لأنك بيتي حتى لو بينا آلاف الكيلومترات.</div>
         </div>
 
-        <!-- Counter Section -->
         <div class="counter-section">
-            <p style="font-size: 1.3rem; font-weight: bold;">
+            <p style="font-size: 1.2rem; font-weight: bold;">
                 من يوم ما دخلت حياتي... وأنا كل يوم بحبك أكتر. ❤️
             </p>
         </div>
 
-        <!-- Dream Section -->
         <div class="dream-section">
-            <h3>💍 حلمي...</h3>
-            <p style="font-size: 1.1rem; color: #444;">
+            <h3 style="color: var(--primary-color); margin-bottom: 8px;">💍 حلمي...</h3>
+            <p style="font-size: 1rem; color: #444;">
                 إنو يجي اليوم... يلي افتح فيه عيوني... وألاقيك قدامي... مو ورا شاشة.
             </p>
         </div>
 
-        <!-- Long Message Section -->
         <div class="long-message">
- قلوبي حمودي ...
+قلوبي حمودي ...
 بعرف إنو خمس سنين مو شوي... وكل يوم مرق كان فيه اشتياق.
 بس ولا مرة حسيت إنو المسافة خلت حبي يقل... بالعكس... كل يوم كنت بحبك أكتر من اليوم اللي قبله.
 شكراً لأنك كنت الأمان... والحنية... والضحكة... وكل الأشياء الحلوة بحياتي.
@@ -1773,24 +1048,22 @@
 بحبك يا باباتي... حب ما بينوصف... والله يديمك إلي العمر كله. ❤️
         </div>
 
-        <!-- Secret Button Section -->
         <div class="secret-btn-container">
-            <button class="secret-btn" onclick="openSecret()">ممنوع تضغط هون 😒</button>
+            <button class="secret-btn" id="btnSecret">ممنوع تضغط هون 😒</button>
         </div>
 
-        <!-- Ending Trigger -->
-        <div class="end-trigger-container">
-            <button class="btn-main" style="max-width: 300px; margin: 0 auto; display: block;" onclick="goToFinalScreen()">التالي... ✨</button>
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn-main" id="btnToFinal" style="max-width: 250px;">التالي... ✨</button>
         </div>
     </div>
 
-    <!-- 4. Final White Screen -->
+    <!-- 4. Final Screen -->
     <div id="final-screen">
         <div id="petals-container"></div>
         <div class="final-content">
             <h1 class="final-title">باباتي...</h1>
             <p class="final-subtitle">بتعرف شو أكتر شي بتمناه؟</p>
-            <button class="btn-reveal" id="revealBtn" onclick="revealWish()">اضغط هون 🤍</button>
+            <button class="btn-reveal" id="btnRevealWish">اضغط هون 🤍</button>
             
             <div id="finalWish" class="final-wish">
                 إنو أول حضن بينا... يعوض كل هالخمس سنين اشتياق. 🥹❤️
@@ -1802,102 +1075,98 @@
         </div>
     </div>
 
-    <!-- Modal for Secret Button -->
+    <!-- Modal for Secret -->
     <div id="secretModal" class="modal">
         <div class="modal-content">
-            <p style="font-size: 1.2rem; line-height: 1.6; color: #333;">
+            <p style="font-size: 1.1rem; line-height: 1.6; color: #333;">
                 ههههه بعرفك فضولي 😂❤️<br><br>
                 بس كنت بدي قلك شغلة أخيرة...<br>
                 إذا رجعت فيني الدنيا ألف مرة...<br>
                 كل مرة رح اختارك إنت... يا باباتي. 🤍
             </p>
-            <button class="close-modal" onclick="closeSecret()">حبك ❤️</button>
+            <button class="close-modal" id="btnCloseSecret">حبك ❤️</button>
         </div>
     </div>
 
     <script>
-        // Create Stars for Intro Screen
-        const starsContainer = document.getElementById('stars-container');
-        for (let i = 0; i < 60; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            star.style.width = `${Math.random() * 3 + 1}px`;
-            star.style.height = star.style.width;
-            star.style.top = `${Math.random() * 100}vh`;
-            star.style.left = `${Math.random() * 100}vw`;
-            star.style.setProperty('--duration', `${Math.random() * 3 + 1.5}s`);
-            starsContainer.appendChild(star);
-        }
-
-        // Create Floating Hearts for Password Screen
-        const heartsContainer = document.getElementById('hearts-container');
-        for (let i = 0; i < 15; i++) {
-            const heart = document.createElement('div');
-            heart.className = 'floating-heart';
-            heart.innerHTML = '💗';
-            heart.style.left = `${Math.random() * 100}vw`;
-            heart.style.animationDelay = `${Math.random() * 5}s`;
-            heart.style.fontSize = `${Math.random() * 15 + 15}px`;
-            heartsContainer.appendChild(heart);
-        }
-
-        // Navigation Functions
-        function goToPassword() {
-            const intro = document.getElementById('intro-screen');
-            intro.style.opacity = '0';
-            setTimeout(() => {
-                intro.style.display = 'none';
-                document.getElementById('password-screen').style.display = 'flex';
-            }, 1000);
-        }
-
-        function checkPassword() {
-            const input = document.getElementById('passwordInput').value.trim();
-            // Checking exact password or lowercased version for ease
-            if (input === "My leo M" || input === "my leo m") {
-                document.getElementById('password-screen').style.display = 'none';
-                document.getElementById('main-content').style.display = 'block';
-                window.scrollTo(0, 0);
-            } else {
-                document.getElementById('errorMsg').style.display = 'block';
+        // DOM Elements
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // Generate Stars
+            const starsContainer = document.getElementById('stars-container');
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.top = (Math.random() * 100) + 'vh';
+                star.style.left = (Math.random() * 100) + 'vw';
+                starsContainer.appendChild(star);
             }
-        }
 
-        // Secret Button Modal
-        function openSecret() {
-            document.getElementById('secretModal').style.display = 'flex';
-        }
-
-        function closeSecret() {
-            document.getElementById('secretModal').style.display = 'none';
-        }
-
-        // Final Screen & Petals
-        function goToFinalScreen() {
-            document
-        }
-
-        function checkPassword() {
-            const input = document.getElementById('passwordInput').value.trim();
-            // Checking exact password or lowercased version for ease
-            if (input === "My leo M" || input === "my leo m") {
-                document.getElementById('password-screen').style.display = 'none';
-                document.getElementById('main-content').style.display = 'block';
-                window.scrollTo(0, 0);
-            } else {
-                document.getElementById('errorMsg').style.display = 'block';
+            // Generate Hearts
+            const heartsContainer = document.getElementById('hearts-container');
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '💗';
+                heart.style.left = (Math.random() * 100) + 'vw';
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+                heartsContainer.appendChild(heart);
             }
-        }
 
-        // Secret Button Modal
-        function openSecret() {
-            document.getElementById('secretModal').style.display = 'flex';
-        }
+            // Event Listeners
+            document.getElementById('btnIntro').addEventListener('click', function() {
+                document.getElementById('intro-screen').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('intro-screen').style.display = 'none';
+                    document.getElementById('password-screen').style.display = 'flex';
+                }, 800);
+            });
 
-        function closeSecret() {
-            document.getElementById('secretModal').style.display = 'none';
-        }
+            document.getElementById('btnCheckPass').addEventListener('click', function() {
+                const val = document.getElementById('passwordInput').value.trim().toLowerCase();
+                if (val === "my leo m") {
+                    document.getElementById('password-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    window.scrollTo(0, 0);
+                } else {
+                    document.getElementById('errorMsg').style.display = 'block';
+                }
+            });
 
-        // Final Screen & Petals
-        function goToFinalScreen() {
-            document
+            document.getElementById('btnSecret').addEventListener('click', function() {
+                document.getElementById('secretModal').style.display = 'flex';
+            });
+
+            document.getElementById('btnCloseSecret').addEventListener('click', function() {
+                document.getElementById('secretModal').style.display = 'none';
+            });
+
+            document.getElementById('btnToFinal').addEventListener('click', function() {
+                document.getElementById('main-content').style.display = 'none';
+                document.getElementById('final-screen').style.display = 'flex';
+
+                // Petals
+                const petalsContainer = document.getElementById('petals-container');
+                for (let i = 0; i < 20; i++) {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.style.width = (Math.random() * 10 + 8) + 'px';
+                    petal.style.height = (Math.random() * 12 + 10) + 'px';
+                    petal.style.left = (Math.random() * 100) + 'vw';
+                    petal.style.animationDelay = (Math.random() * 4) + 's';
+                    petalsContainer.appendChild(petal);
+                }
+            });
+
+            document.getElementById('btnRevealWish').addEventListener('click', function() {
+                this.style.display = 'none';
+                document.getElementById('finalWish').style.display = 'block';
+                document.getElementById('finalSignature').style.display = 'block';
+            });
+
+        });
+    </script>
+</body>
+</html>
