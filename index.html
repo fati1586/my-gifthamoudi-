@@ -65,6 +65,34 @@
       margin-bottom: 15px;
       font-size: 1.4rem;
     }
+    
+    .copy-pass-container {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px dashed #ffd700;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pass-text {
+      font-weight: bold;
+      color: #ffd700;
+      font-size: 1.1rem;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #ffd700;
+      color: #000;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
     .pass-box input {
       width: 100%;
       padding: 12px;
@@ -77,7 +105,7 @@
       margin-bottom: 15px;
       outline: none;
     }
-    .pass-box button {
+    .enter-btn {
       background: linear-gradient(135deg, #ffd700, #ffa500);
       color: #000;
       border: none;
@@ -86,11 +114,12 @@
       border-radius: 20px;
       cursor: pointer;
       font-size: 1rem;
+      width: 100%;
     }
 
-    /* محتوى الموقع الأساسي */
+    /* المحتوى الرئيسي */
     #main-content {
-      display: none; /* كيختفي حتى يدخل الباسورد */
+      display: none;
       width: 100%;
       max-width: 500px;
       flex-direction: column;
@@ -112,7 +141,6 @@
       color: #d1d5db;
     }
 
-    /* البطاقة الرومانسية */
     .love-card {
       background: #141421;
       border: 1px solid #ffd700;
@@ -125,7 +153,6 @@
       color: #e5e7eb;
     }
 
-    /* مشغل الأغنية */
     .music-box {
       background: rgba(20, 20, 33, 0.85);
       border: 1px solid #ffd700;
@@ -142,7 +169,6 @@
       margin-bottom: 8px;
     }
 
-    /* المعرض */
     .gallery-title {
       font-size: 1.4rem;
       color: #fff;
@@ -169,7 +195,6 @@
       display: block;
     }
 
-    /* زر نحبك */
     .like-section {
       margin-top: 30px;
       text-align: center;
@@ -204,12 +229,18 @@
 
   <div class="stars"></div>
 
-  <!-- 1. شاشة القفل / كلمة السر -->
+  <!-- 1. شاشة القفل -->
   <div id="pass-screen">
     <div class="pass-box">
       <h2>أدخل كلمة السر 🔒❤️</h2>
-      <input type="password" id="pass-input" placeholder="اكتب كلمة السر هنا">
-      <button onclick="checkPass()">دخول ✨</button>
+      
+      <div class="copy-pass-container">
+        <span class="pass-text" id="pass-val">my leo</span>
+        <button class="copy-btn" type="button" onclick="copyPassword()">نسخ 📋</button>
+      </div>
+
+      <input type="text" id="pass-input" placeholder="اكتب كلمة السر هنا">
+      <button class="enter-btn" type="button" onclick="checkPass()">دخول ✨</button>
       <p id="error-msg" style="color: #ff4b2b; margin-top: 10px; display: none; font-size: 0.9rem;">كلمة السر غير صحيحة!</p>
     </div>
   </div>
@@ -221,7 +252,6 @@
       <p class="subtitle">I Love You ❤️</p>
     </header>
 
-    <!-- الرسالة الرومانسية -->
     <div class="love-card">
       <p>كل لحظة معاك هي أجمل أوقاتي، أردت أن أصنع لك هذا المكان الخاص ليذكرك دائماً بمدى حبّي لك وشغفي بك. 💖✨</p>
     </div>
@@ -251,7 +281,7 @@
 
     <!-- زر نحبك -->
     <div class="like-section">
-      <button class="like-btn" onclick="sendLove(event)">
+      <button class="like-btn" type="button" onclick="sendLove(event)">
         <span>❤️ نحبك</span>
         <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
       </button>
@@ -259,17 +289,24 @@
   </div>
 
   <script>
-    // كلمة السر المعتمدة (تقدري تبدليها هنا إذا بغيتي)
-    const CORRECT_PASS = "1234"; 
+    function copyPassword() {
+      const passVal = document.getElementById('pass-val').innerText;
+      navigator.clipboard.writeText(passVal);
+      alert("تم نسخ كلمة السر: " + passVal);
+    }
 
     function checkPass() {
-      const input = document.getElementById('pass-input').value;
-      if (input === CORRECT_PASS) {
+      // تنظيف النص المدخل من المسافات وتحويله لحروف صغيرة
+      const input = document.getElementById('pass-input').value.trim().toLowerCase();
+      
+      if (input === "my leo" || input === "myleo") {
         document.getElementById('pass-screen').style.display = 'none';
         document.getElementById('main-content').style.display = 'flex';
-        // تشغيل الأغنية أوتوماتيكياً بعد الدخول
+        
         const audio = document.getElementById('audio-player');
-        audio.play().catch(() => {});
+        if (audio) {
+          audio.play().catch(() => {});
+        }
       } else {
         document.getElementById('error-msg').style.display = 'block';
       }
@@ -360,6 +397,34 @@
       margin-bottom: 15px;
       font-size: 1.4rem;
     }
+    
+    .copy-pass-container {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px dashed #ffd700;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pass-text {
+      font-weight: bold;
+      color: #ffd700;
+      font-size: 1.1rem;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #ffd700;
+      color: #000;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
     .pass-box input {
       width: 100%;
       padding: 12px;
@@ -372,7 +437,7 @@
       margin-bottom: 15px;
       outline: none;
     }
-    .pass-box button {
+    .enter-btn {
       background: linear-gradient(135deg, #ffd700, #ffa500);
       color: #000;
       border: none;
@@ -381,11 +446,12 @@
       border-radius: 20px;
       cursor: pointer;
       font-size: 1rem;
+      width: 100%;
     }
 
-    /* محتوى الموقع الأساسي */
+    /* المحتوى الرئيسي */
     #main-content {
-      display: none; /* كيختفي حتى يدخل الباسورد */
+      display: none;
       width: 100%;
       max-width: 500px;
       flex-direction: column;
@@ -407,7 +473,6 @@
       color: #d1d5db;
     }
 
-    /* البطاقة الرومانسية */
     .love-card {
       background: #141421;
       border: 1px solid #ffd700;
@@ -420,7 +485,6 @@
       color: #e5e7eb;
     }
 
-    /* مشغل الأغنية */
     .music-box {
       background: rgba(20, 20, 33, 0.85);
       border: 1px solid #ffd700;
@@ -437,7 +501,6 @@
       margin-bottom: 8px;
     }
 
-    /* المعرض */
     .gallery-title {
       font-size: 1.4rem;
       color: #fff;
@@ -464,7 +527,6 @@
       display: block;
     }
 
-    /* زر نحبك */
     .like-section {
       margin-top: 30px;
       text-align: center;
@@ -499,12 +561,18 @@
 
   <div class="stars"></div>
 
-  <!-- 1. شاشة القفل / كلمة السر -->
+  <!-- 1. شاشة القفل -->
   <div id="pass-screen">
     <div class="pass-box">
       <h2>أدخل كلمة السر 🔒❤️</h2>
-      <input type="password" id="pass-input" placeholder="اكتب كلمة السر هنا">
-      <button onclick="checkPass()">دخول ✨</button>
+      
+      <div class="copy-pass-container">
+        <span class="pass-text" id="pass-val">my leo</span>
+        <button class="copy-btn" type="button" onclick="copyPassword()">نسخ 📋</button>
+      </div>
+
+      <input type="text" id="pass-input" placeholder="اكتب كلمة السر هنا">
+      <button class="enter-btn" type="button" onclick="checkPass()">دخول ✨</button>
       <p id="error-msg" style="color: #ff4b2b; margin-top: 10px; display: none; font-size: 0.9rem;">كلمة السر غير صحيحة!</p>
     </div>
   </div>
@@ -516,7 +584,6 @@
       <p class="subtitle">I Love You ❤️</p>
     </header>
 
-    <!-- الرسالة الرومانسية -->
     <div class="love-card">
       <p>كل لحظة معاك هي أجمل أوقاتي، أردت أن أصنع لك هذا المكان الخاص ليذكرك دائماً بمدى حبّي لك وشغفي بك. 💖✨</p>
     </div>
@@ -546,7 +613,7 @@
 
     <!-- زر نحبك -->
     <div class="like-section">
-      <button class="like-btn" onclick="sendLove(event)">
+      <button class="like-btn" type="button" onclick="sendLove(event)">
         <span>❤️ نحبك</span>
         <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
       </button>
@@ -554,7 +621,48 @@
   </div>
 
   <script>
-    // كلمة السر المعتمدة (تقدري تبدليها <!DOCTYPE html>
+    function copyPassword() {
+      const passVal = document.getElementById('pass-val').innerText;
+      navigator.clipboard.writeText(passVal);
+      alert("تم نسخ كلمة السر: " + passVal);
+    }
+
+    function checkPass() {
+      // تنظيف النص المدخل من المسافات وتحويله لحروف صغيرة
+      const input = document.getElementById('pass-input').value.trim().toLowerCase();
+      
+      if (input === "my leo" || input === "myleo") {
+        document.getElementById('pass-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'flex';
+        
+        const audio = document.getElementById('audio-player');
+        if (audio) {
+          audio.play().catch(() => {});
+        }
+      } else {
+        document.getElementById('error-msg').style.display = 'block';
+      }
+    }
+
+    let count = 0;
+    function sendLove(e) {
+      count++;
+      document.getElementById('like-count').innerText = count;
+
+      const heart = document.createElement('div');
+      heart.classList.add('heart-pop');
+      heart.innerHTML = '💖';
+      heart.style.left = (e.clientX - 15) + 'px';
+      heart.style.top = (e.clientY - 20) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => { heart.remove(); }, 1200);
+    }
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -621,6 +729,34 @@
       margin-bottom: 15px;
       font-size: 1.4rem;
     }
+    
+    .copy-pass-container {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px dashed #ffd700;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pass-text {
+      font-weight: bold;
+      color: #ffd700;
+      font-size: 1.1rem;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #ffd700;
+      color: #000;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
     .pass-box input {
       width: 100%;
       padding: 12px;
@@ -633,7 +769,7 @@
       margin-bottom: 15px;
       outline: none;
     }
-    .pass-box button {
+    .enter-btn {
       background: linear-gradient(135deg, #ffd700, #ffa500);
       color: #000;
       border: none;
@@ -642,11 +778,12 @@
       border-radius: 20px;
       cursor: pointer;
       font-size: 1rem;
+      width: 100%;
     }
 
-    /* محتوى الموقع الأساسي */
+    /* المحتوى الرئيسي */
     #main-content {
-      display: none; /* كيختفي حتى يدخل الباسورد */
+      display: none;
       width: 100%;
       max-width: 500px;
       flex-direction: column;
@@ -668,7 +805,6 @@
       color: #d1d5db;
     }
 
-    /* البطاقة الرومانسية */
     .love-card {
       background: #141421;
       border: 1px solid #ffd700;
@@ -681,7 +817,6 @@
       color: #e5e7eb;
     }
 
-    /* مشغل الأغنية */
     .music-box {
       background: rgba(20, 20, 33, 0.85);
       border: 1px solid #ffd700;
@@ -698,7 +833,6 @@
       margin-bottom: 8px;
     }
 
-    /* المعرض */
     .gallery-title {
       font-size: 1.4rem;
       color: #fff;
@@ -725,7 +859,6 @@
       display: block;
     }
 
-    /* زر نحبك */
     .like-section {
       margin-top: 30px;
       text-align: center;
@@ -760,12 +893,18 @@
 
   <div class="stars"></div>
 
-  <!-- 1. شاشة القفل / كلمة السر -->
+  <!-- 1. شاشة القفل -->
   <div id="pass-screen">
     <div class="pass-box">
       <h2>أدخل كلمة السر 🔒❤️</h2>
-      <input type="password" id="pass-input" placeholder="اكتب كلمة السر هنا">
-      <button onclick="checkPass()">دخول ✨</button>
+      
+      <div class="copy-pass-container">
+        <span class="pass-text" id="pass-val">my leo</span>
+        <button class="copy-btn" type="button" onclick="copyPassword()">نسخ 📋</button>
+      </div>
+
+      <input type="text" id="pass-input" placeholder="اكتب كلمة السر هنا">
+      <button class="enter-btn" type="button" onclick="checkPass()">دخول ✨</button>
       <p id="error-msg" style="color: #ff4b2b; margin-top: 10px; display: none; font-size: 0.9rem;">كلمة السر غير صحيحة!</p>
     </div>
   </div>
@@ -777,7 +916,6 @@
       <p class="subtitle">I Love You ❤️</p>
     </header>
 
-    <!-- الرسالة الرومانسية -->
     <div class="love-card">
       <p>كل لحظة معاك هي أجمل أوقاتي، أردت أن أصنع لك هذا المكان الخاص ليذكرك دائماً بمدى حبّي لك وشغفي بك. 💖✨</p>
     </div>
@@ -807,7 +945,7 @@
 
     <!-- زر نحبك -->
     <div class="like-section">
-      <button class="like-btn" onclick="sendLove(event)">
+      <button class="like-btn" type="button" onclick="sendLove(event)">
         <span>❤️ نحبك</span>
         <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
       </button>
@@ -815,17 +953,24 @@
   </div>
 
   <script>
-    // كلمة السر المعتمدة (تقدري تبدليها هنا إذا بغيتي)
-    const CORRECT_PASS = "1234"; 
+    function copyPassword() {
+      const passVal = document.getElementById('pass-val').innerText;
+      navigator.clipboard.writeText(passVal);
+      alert("تم نسخ كلمة السر: " + passVal);
+    }
 
     function checkPass() {
-      const input = document.getElementById('pass-input').value;
-      if (input === CORRECT_PASS) {
+      // تنظيف النص المدخل من المسافات وتحويله لحروف صغيرة
+      const input = document.getElementById('pass-input').value.trim().toLowerCase();
+      
+      if (input === "my leo" || input === "myleo") {
         document.getElementById('pass-screen').style.display = 'none';
         document.getElementById('main-content').style.display = 'flex';
-        // تشغيل الأغنية أوتوماتيكياً بعد الدخول
+        
         const audio = document.getElementById('audio-player');
-        audio.play().catch(() => {});
+        if (audio) {
+          audio.play().catch(() => {});
+        }
       } else {
         document.getElementById('error-msg').style.display = 'block';
       }
@@ -849,17 +994,979 @@
 
 </body>
 </html>
-هنا إذا بغيتي)
-    const CORRECT_PASS = "1234"; 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Leo M ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0b0b12;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 15px 50px 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: -1;
+    }
+
+    /* شاشة كلمة السر */
+    #pass-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #090a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      text-align: center;
+    }
+    .pass-box {
+      background: #141421;
+      padding: 30px 20px;
+      border-radius: 20px;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+      width: 100%;
+      max-width: 350px;
+    }
+    .pass-box h2 {
+      color: #ffd700;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+    
+    .copy-pass-container {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px dashed #ffd700;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pass-text {
+      font-weight: bold;
+      color: #ffd700;
+      font-size: 1.1rem;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #ffd700;
+      color: #000;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .pass-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ffd700;
+      background: #0b0b12;
+      color: #fff;
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      outline: none;
+    }
+    .enter-btn {
+      background: linear-gradient(135deg, #ffd700, #ffa500);
+      color: #000;
+      border: none;
+      padding: 10px 25px;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    /* المحتوى الرئيسي */
+    #main-content {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+      margin-bottom: 8px;
+    }
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+    }
+
+    .love-card {
+      background: #141421;
+      border: 1px solid #ffd700;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+      line-height: 1.7;
+      color: #e5e7eb;
+    }
+
+    .music-box {
+      background: rgba(20, 20, 33, 0.85);
+      border: 1px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      padding: 12px 20px;
+      border-radius: 25px;
+      margin-bottom: 25px;
+      text-align: center;
+      width: 100%;
+    }
+    .music-title {
+      font-size: 0.95rem;
+      color: #ffd700;
+      margin-bottom: 8px;
+    }
+
+    .gallery-title {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 15px;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+    .photo-card {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+      background: #141421;
+    }
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .like-section {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .like-btn {
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 65, 108, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .heart-pop {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatUp 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.8); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <!-- 1. شاشة القفل -->
+  <div id="pass-screen">
+    <div class="pass-box">
+      <h2>أدخل كلمة السر 🔒❤️</h2>
+      
+      <div class="copy-pass-container">
+        <span class="pass-text" id="pass-val">my leo</span>
+        <button class="copy-btn" type="button" onclick="copyPassword()">نسخ 📋</button>
+      </div>
+
+      <input type="text" id="pass-input" placeholder="اكتب كلمة السر هنا">
+      <button class="enter-btn" type="button" onclick="checkPass()">دخول ✨</button>
+      <p id="error-msg" style="color: #ff4b2b; margin-top: 10px; display: none; font-size: 0.9rem;">كلمة السر غير صحيحة!</p>
+    </div>
+  </div>
+
+  <!-- 2. المحتوى الرئيسي -->
+  <div id="main-content">
+    <header>
+      <h1>M & F ✨</h1>
+      <p class="subtitle">I Love You ❤️</p>
+    </header>
+
+    <div class="love-card">
+      <p>كل لحظة معاك هي أجمل أوقاتي، أردت أن أصنع لك هذا المكان الخاص ليذكرك دائماً بمدى حبّي لك وشغفي بك. 💖✨</p>
+    </div>
+
+    <!-- مشغل الأغنية -->
+    <div class="music-box">
+      <div class="music-title">🎵 روبي - في عينيه (لما جت عيونه في عينيا)</div>
+      <audio id="audio-player" controls loop style="width: 100%; height: 35px;">
+        <source src="song.mp3" type="audio/mpeg">
+        المتصفح لا يدعم التشغيل.
+      </audio>
+    </div>
+
+    <!-- معرض الصور -->
+    <h2 class="gallery-title">ذكرياتنا الجميلة 💖</h2>
+    <div class="gallery-grid">
+      <div class="photo-card">
+        <img src="https://i.ibb.co/3y5kRfXK/file-0000000023b471f5ac29c4f16b717176.png" alt="Memory 1">
+      </div>
+      <div class="photo-card">
+        <img src="https://i.ibb.co/F489JJzP/file-00000000821081f4b4cc03558d6a6324.png" alt="Memory 2">
+      </div>
+      <div class="photo-card">
+        <img src="https://i.ibb.co/6JFY3gxy/IMG-20260721-002955.jpg" alt="Memory 3">
+      </div>
+    </div>
+
+    <!-- زر نحبك -->
+    <div class="like-section">
+      <button class="like-btn" type="button" onclick="sendLove(event)">
+        <span>❤️ نحبك</span>
+        <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function copyPassword() {
+      const passVal = document.getElementById('pass-val').innerText;
+      navigator.clipboard.writeText(passVal);
+      alert("تم نسخ كلمة السر: " + passVal);
+    }
 
     function checkPass() {
-      const input = document.getElementById('pass-input').value;
-      if (input === CORRECT_PASS) {
+      // تنظيف النص المدخل من المسافات وتحويله لحروف صغيرة
+      const input = document.getElementById('pass-input').value.trim().toLowerCase();
+      
+      if (input === "my leo" || input === "myleo") {
         document.getElementById('pass-screen').style.display = 'none';
         document.getElementById('main-content').style.display = 'flex';
-        // تشغيل الأغنية أوتوماتيكياً بعد الدخول
+        
         const audio = document.getElementById('audio-player');
-        audio.play().catch(() => {});
+        if (audio) {
+          audio.play().catch(() => {});
+        }
+      } else {
+        document.getElementById('error-msg').style.display = 'block';
+      }
+    }
+
+    let count = 0;
+    function sendLove(e) {
+      count++;
+      document.getElementById('like-count').innerText = count;
+
+      const heart = document.createElement('div');
+      heart.classList.add('heart-pop');
+      heart.innerHTML = '💖';
+      heart.style.left = (e.clientX - 15) + 'px';
+      heart.style.top = (e.clientY - 20) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => { heart.remove(); }, 1200);
+    }
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Leo M ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0b0b12;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 15px 50px 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: -1;
+    }
+
+    /* شاشة كلمة السر */
+    #pass-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #090a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      text-align: center;
+    }
+    .pass-box {
+      background: #141421;
+      padding: 30px 20px;
+      border-radius: 20px;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+      width: 100%;
+      max-width: 350px;
+    }
+    .pass-box h2 {
+      color: #ffd700;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+    
+    .copy-pass-container {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px dashed #ffd700;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pass-text {
+      font-weight: bold;
+      color: #ffd700;
+      font-size: 1.1rem;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #ffd700;
+      color: #000;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .pass-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ffd700;
+      background: #0b0b12;
+      color: #fff;
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      outline: none;
+    }
+    .enter-btn {
+      background: linear-gradient(135deg, #ffd700, #ffa500);
+      color: #000;
+      border: none;
+      padding: 10px 25px;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    /* المحتوى الرئيسي */
+    #main-content {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+      margin-bottom: 8px;
+    }
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+    }
+
+    .love-card {
+      background: #141421;
+      border: 1px solid #ffd700;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+      line-height: 1.7;
+      color: #e5e7eb;
+    }
+
+    .music-box {
+      background: rgba(20, 20, 33, 0.85);
+      border: 1px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      padding: 12px 20px;
+      border-radius: 25px;
+      margin-bottom: 25px;
+      text-align: center;
+      width: 100%;
+    }
+    .music-title {
+      font-size: 0.95rem;
+      color: #ffd700;
+      margin-bottom: 8px;
+    }
+
+    .gallery-title {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 15px;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+    .photo-card {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+      background: #141421;
+    }
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .like-section {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .like-btn {
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 65, 108, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .heart-pop {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatUp 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.8); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <!-- 1. شاشة القفل -->
+  <div id="pass-screen">
+    <div class="pass-box">
+      <h2>أدخل كلمة السر 🔒❤️</h2>
+      
+      <div class="copy-pass-container">
+        <span class="pass-text" id="pass-val">my leo</span>
+        <button class="copy-btn" type="button" onclick="copyPassword()">نسخ 📋</button>
+      </div>
+
+      <input type="text" id="pass-input" placeholder="اكتب كلمة السر هنا">
+      <button class="enter-btn" type="button" onclick="checkPass()">دخول ✨</button>
+      <p id="error-msg" style="color: #ff4b2b; margin-top: 10px; display: none; font-size: 0.9rem;">كلمة السر غير صحيحة!</p>
+    </div>
+  </div>
+
+  <!-- 2. المحتوى الرئيسي -->
+  <div id="main-content">
+    <header>
+      <h1>M & F ✨</h1>
+      <p class="subtitle">I Love You ❤️</p>
+    </header>
+
+    <div class="love-card">
+      <p>كل لحظة معاك هي أجمل أوقاتي، أردت أن أصنع لك هذا المكان الخاص ليذكرك دائماً بمدى حبّي لك وشغفي بك. 💖✨</p>
+    </div>
+
+    <!-- مشغل الأغنية -->
+    <div class="music-box">
+      <div class="music-title">🎵 روبي - في عينيه (لما جت عيونه في عينيا)</div>
+      <audio id="audio-player" controls loop style="width: 100%; height: 35px;">
+        <source src="song.mp3" type="audio/mpeg">
+        المتصفح لا يدعم التشغيل.
+      </audio>
+    </div>
+
+    <!-- معرض الصور -->
+    <h2 class="gallery-title">ذكرياتنا الجميلة 💖</h2>
+    <div class="gallery-grid">
+      <div class="photo-card">
+        <img src="https://i.ibb.co/3y5kRfXK/file-0000000023b471f5ac29c4f16b717176.png" alt="Memory 1">
+      </div>
+      <div class="photo-card">
+        <img src="https://i.ibb.co/F489JJzP/file-00000000821081f4b4cc03558d6a6324.png" alt="Memory 2">
+      </div>
+      <div class="photo-card">
+        <img src="https://i.ibb.co/6JFY3gxy/IMG-20260721-002955.jpg" alt="Memory 3">
+      </div>
+    </div>
+
+    <!-- زر نحبك -->
+    <div class="like-section">
+      <button class="like-btn" type="button" onclick="sendLove(event)">
+        <span>❤️ نحبك</span>
+        <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function copyPassword() {
+      const passVal = document.getElementById('pass-val').innerText;
+      navigator.clipboard.writeText(passVal);
+      alert("تم نسخ كلمة السر: " + passVal);
+    }
+
+    function checkPass() {
+      // تنظيف النص المدخل من المسافات وتحويله لحروف صغيرة
+      const input = document.getElementById('pass-input').value.trim().toLowerCase();
+      
+      if (input === "my leo" || input === "myleo") {
+        document.getElementById('pass-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'flex';
+        
+        const audio = document.getElementById('audio-player');
+        if (audio) {
+          audio.play().catch(() => {});
+        }
+      } else {
+        document.getElementById('error-msg').style.display = 'block';
+      }
+    }
+
+    let count = 0;
+    function sendLove(e) {
+      count++;
+      document.getElementById('like-count').innerText = count;
+
+      const heart = document.createElement('div');
+      heart.classList.add('heart-pop');
+      heart.innerHTML = '💖';
+      heart.style.left = (e.clientX - 15) + 'px';
+      heart.style.top = (e.clientY - 20) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => { heart.remove(); }, 1200);
+    }
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Leo M ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0b0b12;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 15px 50px 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: -1;
+    }
+
+    /* شاشة كلمة السر */
+    #pass-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #090a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      text-align: center;
+    }
+    .pass-box {
+      background: #141421;
+      padding: 30px 20px;
+      border-radius: 20px;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+      width: 100%;
+      max-width: 350px;
+    }
+    .pass-box h2 {
+      color: #ffd700;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+    
+    .copy-pass-container {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px dashed #ffd700;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pass-text {
+      font-weight: bold;
+      color: #ffd700;
+      font-size: 1.1rem;
+      user-select: all;
+    }
+    .copy-btn {
+      background: #ffd700;
+      color: #000;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .pass-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ffd700;
+      background: #0b0b12;
+      color: #fff;
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      outline: none;
+    }
+    .enter-btn {
+      background: linear-gradient(135deg, #ffd700, #ffa500);
+      color: #000;
+      border: none;
+      padding: 10px 25px;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    /* المحتوى الرئيسي */
+    #main-content {
+      display: none;
+      width: 100%;
+      max-width: 500px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+      margin-bottom: 8px;
+    }
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+    }
+
+    .love-card {
+      background: #141421;
+      border: 1px solid #ffd700;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+      line-height: 1.7;
+      color: #e5e7eb;
+    }
+
+    .music-box {
+      background: rgba(20, 20, 33, 0.85);
+      border: 1px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      padding: 12px 20px;
+      border-radius: 25px;
+      margin-bottom: 25px;
+      text-align: center;
+      width: 100%;
+    }
+    .music-title {
+      font-size: 0.95rem;
+      color: #ffd700;
+      margin-bottom: 8px;
+    }
+
+    .gallery-title {
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 15px;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+    .photo-card {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+      background: #141421;
+    }
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .like-section {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .like-btn {
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 65, 108, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .heart-pop {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatUp 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.8); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <!-- 1. شاشة القفل -->
+  <div id="pass-screen">
+    <div class="pass-box">
+      <h2>أدخل كلمة السر 🔒❤️</h2>
+      
+      <div class="copy-pass-container">
+        <span class="pass-text" id="pass-val">my leo</span>
+        <button class="copy-btn" type="button" onclick="copyPassword()">نسخ 📋</button>
+      </div>
+
+      <input type="text" id="pass-input" placeholder="اكتب كلمة السر هنا">
+      <button class="enter-btn" type="button" onclick="checkPass()">دخول ✨</button>
+      <p id="error-msg" style="color: #ff4b2b; margin-top: 10px; display: none; font-size: 0.9rem;">كلمة السر غير صحيحة!</p>
+    </div>
+  </div>
+
+  <!-- 2. المحتوى الرئيسي -->
+  <div id="main-content">
+    <header>
+      <h1>M & F ✨</h1>
+      <p class="subtitle">I Love You ❤️</p>
+    </header>
+
+    <div class="love-card">
+      <p>كل لحظة معاك هي أجمل أوقاتي، أردت أن أصنع لك هذا المكان الخاص ليذكرك دائماً بمدى حبّي لك وشغفي بك. 💖✨</p>
+    </div>
+
+    <!-- مشغل الأغنية -->
+    <div class="music-box">
+      <div class="music-title">🎵 روبي - في عينيه (لما جت عيونه في عينيا)</div>
+      <audio id="audio-player" controls loop style="width: 100%; height: 35px;">
+        <source src="song.mp3" type="audio/mpeg">
+        المتصفح لا يدعم التشغيل.
+      </audio>
+    </div>
+
+    <!-- معرض الصور -->
+    <h2 class="gallery-title">ذكرياتنا الجميلة 💖</h2>
+    <div class="gallery-grid">
+      <div class="photo-card">
+        <img src="https://i.ibb.co/3y5kRfXK/file-0000000023b471f5ac29c4f16b717176.png" alt="Memory 1">
+      </div>
+      <div class="photo-card">
+        <img src="https://i.ibb.co/F489JJzP/file-00000000821081f4b4cc03558d6a6324.png" alt="Memory 2">
+      </div>
+      <div class="photo-card">
+        <img src="https://i.ibb.co/6JFY3gxy/IMG-20260721-002955.jpg" alt="Memory 3">
+      </div>
+    </div>
+
+    <!-- زر نحبك -->
+    <div class="like-section">
+      <button class="like-btn" type="button" onclick="sendLove(event)">
+        <span>❤️ نحبك</span>
+        <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function copyPassword() {
+      const passVal = document.getElementById('pass-val').innerText;
+      navigator.clipboard.writeText(passVal);
+      alert("تم نسخ كلمة السر: " + passVal);
+    }
+
+    function checkPass() {
+      // تنظيف النص المدخل من المسافات وتحويله لحروف صغيرة
+      const input = document.getElementById('pass-input').value.trim().toLowerCase();
+      
+      if (input === "my leo" || input === "myleo") {
+        document.getElementById('pass-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'flex';
+        
+        const audio = document.getElementById('audio-player');
+        if (audio) {
+          audio.play().catch(() => {});
+        }
       } else {
         document.getElementById('error-msg').style.display = 'block';
       }
