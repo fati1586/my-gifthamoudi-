@@ -19,7 +19,7 @@
       overflow-x: hidden;
     }
 
-    /* 1. الشاشة الأولى (الترحيبية) */
+    /* 1. الشاشة الترحيبية الأولى */
     #intro-screen {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -37,74 +37,22 @@
       color: #ffd700;
       line-height: 1.8;
       max-width: 90%;
-      opacity: 0;
-      animation: fadeInSlow 3s forwards;
       margin-bottom: 30px;
       text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-    }
-    @keyframes fadeInSlow {
-      0% { opacity: 0; transform: translateY(10px); }
-      100% { opacity: 1; transform: translateY(0); }
     }
     .open-gift-btn {
       background: linear-gradient(135deg, #ffd700, #ffa500);
       color: #000;
       border: none;
-      padding: 12px 28px;
-      font-size: 1.1rem;
+      padding: 14px 30px;
+      font-size: 1.2rem;
       font-weight: bold;
       border-radius: 25px;
       cursor: pointer;
       box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
     }
 
-    /* 2. شاشة كلمة السر والظرف */
-    #pass-screen {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(135deg, #ff9a9e, #fecfef);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 8888;
-      padding: 20px;
-      text-align: center;
-      color: #4a4a4a;
-    }
-    .envelope-box {
-      background: rgba(255, 255, 255, 0.9);
-      padding: 30px 20px;
-      border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-      max-width: 360px;
-      width: 100%;
-    }
-    .envelope-box h2 { color: #d63384; margin-bottom: 10px; }
-    .envelope-box p { font-size: 0.95rem; margin-bottom: 20px; color: #6c757d; }
-    .envelope-box input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 2px solid #f78da7;
-      text-align: center;
-      font-size: 1.1rem;
-      margin-bottom: 15px;
-      outline: none;
-    }
-    .open-heart-btn {
-      background: #d63384;
-      color: white;
-      border: none;
-      padding: 12px;
-      width: 100%;
-      border-radius: 20px;
-      font-weight: bold;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    /* 3. المحتوى الرئيسي للموقع */
+    /* 2. المحتوى الرئيسي للموقع */
     #main-content {
       display: none;
       flex-direction: column;
@@ -128,10 +76,11 @@
     .music-box {
       background: rgba(255, 255, 255, 0.1);
       border-radius: 15px;
-      padding: 10px;
+      padding: 12px;
       width: 100%;
       text-align: center;
       margin-bottom: 30px;
+      border: 1px solid #ffd700;
     }
 
     /* البطاقات والصور */
@@ -249,26 +198,15 @@
 </head>
 <body>
 
-  <!-- 1. شاشة البداية والنجوم -->
+  <!-- 1. الشاشة الأولى (الترحيبية) -->
   <div id="intro-screen">
     <div class="fade-text">
       "في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️
     </div>
-    <button class="open-gift-btn" onclick="goToPass()">✨ افتح هديتك ✨</button>
+    <button class="open-gift-btn" onclick="openGift()">✨ افتح هديتك ✨</button>
   </div>
 
-  <!-- 2. شاشة كلمة السر والظرف -->
-  <div id="pass-screen">
-    <form class="envelope-box" onsubmit="return unlockMain(event)">
-      <h2>يا باباتي... 💌</h2>
-      <p>في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...</p>
-      <input type="text" id="pass-input" placeholder="كلمة السر: My leo M" autocomplete="off">
-      <button type="submit" class="open-heart-btn">💗 افتح قلبي</button>
-      <p id="pass-error" style="color: red; margin-top: 10px; display: none;">كلمة السر غير صحيحة!</p>
-    </form>
-  </div>
-
-  <!-- 3. المحتوى الرئيسي للموقع -->
+  <!-- 2. المحتوى الرئيسي للموقع -->
   <div id="main-content">
     
     <div class="welcome-msg">
@@ -278,7 +216,7 @@
 
     <!-- مشغل الأغنية -->
     <div class="music-box">
-      <p style="font-size: 0.85rem; color: #ffd700; margin-bottom: 5px;">🎵 روبي - في عينيه</p>
+      <p style="font-size: 0.9rem; color: #ffd700; margin-bottom: 8px;">🎵 روبي - في عينيه</p>
       <audio id="audio-player" controls loop style="width: 100%; height: 35px;">
         <source src="song.mp3" type="audio/mpeg">
       </audio>
@@ -351,7 +289,7 @@
     <button class="open-gift-btn" style="margin-top: 40px; width: 100%;" onclick="showEndScreen()">النهاية ✨</button>
   </div>
 
-  <!-- 4. الشاشة النهائية البيضاء -->
+  <!-- 3. الشاشة النهائية البيضاء -->
   <div id="end-screen">
     <h2 id="end-q1" style="color: #d63384; font-size: 1.8rem;">باباتي... 🤍</h2>
     <p id="end-q2" style="font-size: 1.2rem; margin: 15px 0 25px 0; color: #555;">بتعرف شو أكتر شي بتمناه؟</p>
@@ -366,26 +304,372 @@
   </div>
 
   <script>
-    function goToPass() {
+    function openGift() {
       document.getElementById('intro-screen').style.display = 'none';
-      document.getElementById('pass-screen').style.display = 'flex';
+      document.getElementById('main-content').style.display = 'flex';
+      
+      var audio = document.getElementById('audio-player');
+      if (audio) { audio.play().catch(function(){}); }
     }
 
-    function unlockMain(e) {
-      if (e) e.preventDefault();
-      var val = document.getElementById('pass-input').value.trim().toLowerCase();
-      
-      // قبول كل الصيغ لكلمة السر (my leo m, myleo m, myleom ...)
-      if (val.includes("my") && val.includes("leo")) {
-        document.getElementById('pass-screen').style.display = 'none';
-        document.getElementById('main-content').style.display = 'flex';
-        
-        var audio = document.getElementById('audio-player');
-        if (audio) { audio.play().catch(function(){}); }
-      } else {
-        document.getElementById('pass-error').style.display = 'block';
+    function triggerSecret() {
+      alert("ههههه بعرفك فضولي 😂❤️\n\nبس كنت بدي قلك شغلة أخيرة...\nإذا رجعت فيني الدنيا ألف مرة...\nكل مرة رح اختارك إنت... يا باباتي. 🤍");
+    }
+
+    function showEndScreen() {
+      document.getElementById('main-content').style.display = 'none';
+      document.getElementById('end-screen').style.display = 'flex';
+      createFlowers();
+    }
+
+    function revealFinalWish() {
+      document.getElementById('wish-btn').style.display = 'none';
+      document.getElementById('final-wish-text').style.display = 'block';
+      createHearts();
+    }
+
+    function createFlowers() {
+      for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+          let flower = document.createElement('div');
+          flower.classList.add('heart-fall');
+          flower.innerText = '🌸';
+          flower.style.left = Math.random() * 100 + 'vw';
+          flower.style.animationDuration = (Math.random() * 2 + 2) + 's';
+          document.body.appendChild(flower);
+          setTimeout(() => flower.remove(), 3000);
+        }, i * 150);
       }
-      return false;
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          let heart = document.createElement('div');
+          heart.classList.add('heart-fall');
+          heart.innerText = '💖';
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 100);
+      }
+    }
+  </script>
+</body>
+                                                                                           </html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حمودي & بنوتك ✨❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0d0d15;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 1. الشاشة الترحيبية الأولى */
+    #intro-screen {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #090a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+      text-align: center;
+    }
+    .fade-text {
+      font-size: 1.3rem;
+      color: #ffd700;
+      line-height: 1.8;
+      max-width: 90%;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+    .open-gift-btn {
+      background: linear-gradient(135deg, #ffd700, #ffa500);
+      color: #000;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    /* 2. المحتوى الرئيسي للموقع */
+    #main-content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 15px 80px 15px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .welcome-msg {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #ffd700;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      line-height: 1.8;
+      color: #ffe699;
+    }
+
+    .music-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 12px;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 30px;
+      border: 1px solid #ffd700;
+    }
+
+    /* البطاقات والصور */
+    .cards-container { width: 100%; }
+    .card {
+      background: #181925;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 25px;
+      border: 1px solid #333;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .card img { width: 100%; height: auto; display: block; }
+    .card-text {
+      padding: 15px;
+      text-align: center;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    /* قسم ليش بحبك */
+    .section-title {
+      font-size: 1.4rem;
+      color: #ffd700;
+      margin: 30px 0 15px 0;
+      text-align: center;
+    }
+    .reasons-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .reason-item {
+      background: rgba(214, 51, 132, 0.15);
+      border: 1px solid #d63384;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* العداد والفرع الأصغر */
+    .counter-box, .wish-box {
+      background: #181925;
+      border: 1px solid #ffd700;
+      border-radius: 15px;
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    /* الرسالة الطويلة */
+    .long-letter {
+      background: rgba(255, 255, 255, 0.03);
+      border-right: 3px solid #d63384;
+      padding: 20px;
+      margin-top: 30px;
+      border-radius: 0 15px 15px 0;
+      line-height: 1.9;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+    }
+
+    /* الزر المخفي المفاجأة */
+    .secret-btn-container { margin-top: 40px; text-align: center; }
+    .secret-btn {
+      background: #334155;
+      color: #cbd5e1;
+      border: 1px dashed #94a3b8;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* شاشة النهاية البيضاء */
+    #end-screen {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #ffffff;
+      color: #333;
+      z-index: 10000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .end-btn {
+      background: #d63384;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    .heart-fall {
+      position: fixed;
+      font-size: 1.5rem;
+      animation: fall 3s linear forwards;
+      pointer-events: none;
+      z-index: 99999;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. الشاشة الأولى (الترحيبية) -->
+  <div id="intro-screen">
+    <div class="fade-text">
+      "في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️
+    </div>
+    <button class="open-gift-btn" onclick="openGift()">✨ افتح هديتك ✨</button>
+  </div>
+
+  <!-- 2. المحتوى الرئيسي للموقع -->
+  <div id="main-content">
+    
+    <div class="welcome-msg">
+      مرحبا حمودي... 🤍<br>
+      إذا عم تقرا هالكلمات... فأكيد بنوتك مشتاقتلك قد الدنيا... وعملتلك هالهدية لأنك أغلى إنسان بحياتي.
+    </div>
+
+    <!-- مشغل الأغنية -->
+    <div class="music-box">
+      <p style="font-size: 0.9rem; color: #ffd700; margin-bottom: 8px;">🎵 روبي - في عينيه</p>
+      <audio id="audio-player" controls loop style="width: 100%; height: 35px;">
+        <source src="song.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <!-- بطاقات الصور -->
+    <div class="cards-container">
+      <div class="card">
+        <img src="https://i.ibb.co/3y5kRfXK/file-0000000023b471f5ac29c4f16b717176.png" alt="Memory 1">
+        <div class="card-text">لو كانت المسافات بتحكي... كانت قالتلك قديش بنوتك مشتاقتلك كل يوم. 📸🤝</div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.ibb.co/F489JJzP/file-00000000821081f4b4cc03558d6a6324.png" alt="Memory 2">
+        <div class="card-text">يمكن ما فيني شوفك كل يوم... بس كل يوم بشوفك بقلبي. 📸🌅</div>
+      </div>
+
+      <div class="card">
+        <img src="https://i.ibb.co/6JFY3gxy/IMG-20260721-002955.jpg" alt="Memory 3">
+        <div class="card-text">كل ما ناديتني (بنوتي)... بحس إني ملكت الدنيا كلها. 📸🫶</div>
+      </div>
+
+      <div class="card">
+        <div class="card-text" style="font-size: 1.05rem;">إنت مو نصيبي وبس... إنت دعائي يلي استجابو ربي. 📸🌹</div>
+      </div>
+
+      <div class="card">
+        <div class="card-text" style="font-size: 1.05rem;">قديش نفسي أترك كل هالمسافات... وأركض لعندك بدون ما قول ولا كلمة... وأضل بحضنك وبس. 📸🫂</div>
+      </div>
+    </div>
+
+    <!-- ليش بحبك -->
+    <h3 class="section-title">ليش بحبك؟ ❤️</h3>
+    <div class="reasons-grid">
+      <div class="reason-item">❤️ لأنك بتحسسني بالأمان.</div>
+      <div class="reason-item">❤️ لأنك بتسمعني.</div>
+      <div class="reason-item">❤️ لأنك بتضحكني.</div>
+      <div class="reason-item">❤️ لأنك بتحبني متل ما أنا.</div>
+      <div class="reason-item">❤️ لأنك سندي.</div>
+      <div class="reason-item">❤️ لأنك بيتي حتى لو بينا آلاف الكيلومترات.</div>
+    </div>
+
+    <!-- العداد -->
+    <div class="counter-box">
+      من يوم ما دخلت حياتي... وأنا كل يوم بحبك أكتر. ❤️
+    </div>
+
+    <!-- حلمي -->
+    <div class="wish-box">
+      <h4 style="color: #ffd700; margin-bottom: 8px;">حلمي... 💍</h4>
+      <p style="font-size: 0.95rem; line-height: 1.6;">إنو يجي اليوم... يلي افتح فيه عيوني... وألاقيك قدامي... مو ورا شاشة.</p>
+    </div>
+
+    <!-- الرسالة الطويلة -->
+    <div class="long-letter">
+      <strong>قلوبي حمودي ...</strong><br><br>
+      بعرف إنو خمس سنين مو شوي... وكل يوم مرق كان فيه اشتياق.<br>
+      بس ولا مرة حسيت إنو المسافة خلت حبي يقل... بالعكس... كل يوم كنت بحبك أكتر من اليوم اللي قبله.<br>
+      شكراً لأنك كنت الأمان... والحنية... والضحكة... وكل الأشياء الحلوة بحياتي.<br>
+      يمكن أنا بالمغرب... وإنت بسوريا... بس قلبي من أول يوم اختار يكون عندك.<br>
+      وإذا سألتني شو أكبر أمنية عندي... رح قلك... أشوفك... وأحضنك... وأقلك هالحكي كله وأنا عم طالع بعيونك.<br><br>
+      بحبك يا باباتي... حب ما بينوصف... والله يديمك إلي العمر كله. ❤️
+    </div>
+
+    <!-- الزر المخفي الأسطوري -->
+    <div class="secret-btn-container">
+      <button class="secret-btn" onclick="triggerSecret()">ممنوع تضغط هون 😒</button>
+    </div>
+
+    <button class="open-gift-btn" style="margin-top: 40px; width: 100%;" onclick="showEndScreen()">النهاية ✨</button>
+  </div>
+
+  <!-- 3. الشاشة النهائية البيضاء -->
+  <div id="end-screen">
+    <h2 id="end-q1" style="color: #d63384; font-size: 1.8rem;">باباتي... 🤍</h2>
+    <p id="end-q2" style="font-size: 1.2rem; margin: 15px 0 25px 0; color: #555;">بتعرف شو أكتر شي بتمناه؟</p>
+    <button class="end-btn" id="wish-btn" onclick="revealFinalWish()">اضغط هون 🤍</button>
+    
+    <div id="final-wish-text" style="display: none; margin-top: 30px;">
+      <p style="font-size: 1.3rem; color: #d63384; font-weight: bold; line-height: 1.8;">
+        إنو أول حضن بينا... يعوض كل هالخمس سنين اشتياق. 🥹❤️
+      </p>
+      <p style="margin-top: 25px; font-weight: bold; color: #666;">بحبك للأبد... من بنوتك</p>
+    </div>
+  </div>
+
+  <script>
+    function openGift() {
+      document.getElementById('intro-screen').style.display = 'none';
+      document.getElementById('main-content').style.display = 'flex';
+      
+      var audio = document.getElementById('audio-player');
+      if (audio) { audio.play().catch(function(){}); }
     }
 
     function triggerSecret() {
@@ -455,7 +739,7 @@
       overflow-x: hidden;
     }
 
-    /* 1. الشاشة الأولى (الترحيبية) */
+    /* 1. الشاشة الترحيبية الأولى */
     #intro-screen {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -473,74 +757,22 @@
       color: #ffd700;
       line-height: 1.8;
       max-width: 90%;
-      opacity: 0;
-      animation: fadeInSlow 3s forwards;
       margin-bottom: 30px;
       text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-    }
-    @keyframes fadeInSlow {
-      0% { opacity: 0; transform: translateY(10px); }
-      100% { opacity: 1; transform: translateY(0); }
     }
     .open-gift-btn {
       background: linear-gradient(135deg, #ffd700, #ffa500);
       color: #000;
       border: none;
-      padding: 12px 28px;
-      font-size: 1.1rem;
+      padding: 14px 30px;
+      font-size: 1.2rem;
       font-weight: bold;
       border-radius: 25px;
       cursor: pointer;
       box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
     }
 
-    /* 2. شاشة كلمة السر والظرف */
-    #pass-screen {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(135deg, #ff9a9e, #fecfef);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 8888;
-      padding: 20px;
-      text-align: center;
-      color: #4a4a4a;
-    }
-    .envelope-box {
-      background: rgba(255, 255, 255, 0.9);
-      padding: 30px 20px;
-      border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-      max-width: 360px;
-      width: 100%;
-    }
-    .envelope-box h2 { color: #d63384; margin-bottom: 10px; }
-    .envelope-box p { font-size: 0.95rem; margin-bottom: 20px; color: #6c757d; }
-    .envelope-box input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 2px solid #f78da7;
-      text-align: center;
-      font-size: 1.1rem;
-      margin-bottom: 15px;
-      outline: none;
-    }
-    .open-heart-btn {
-      background: #d63384;
-      color: white;
-      border: none;
-      padding: 12px;
-      width: 100%;
-      border-radius: 20px;
-      font-weight: bold;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    /* 3. المحتوى الرئيسي للموقع */
+    /* 2. المحتوى الرئيسي للموقع */
     #main-content {
       display: none;
       flex-direction: column;
@@ -564,10 +796,11 @@
     .music-box {
       background: rgba(255, 255, 255, 0.1);
       border-radius: 15px;
-      padding: 10px;
+      padding: 12px;
       width: 100%;
       text-align: center;
       margin-bottom: 30px;
+      border: 1px solid #ffd700;
     }
 
     /* البطاقات والصور */
@@ -685,26 +918,15 @@
 </head>
 <body>
 
-  <!-- 1. شاشة البداية والنجوم -->
+  <!-- 1. الشاشة الأولى (الترحيبية) -->
   <div id="intro-screen">
     <div class="fade-text">
       "في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️
     </div>
-    <button class="open-gift-btn" onclick="goToPass()">✨ افتح هديتك ✨</button>
+    <button class="open-gift-btn" onclick="openGift()">✨ افتح هديتك ✨</button>
   </div>
 
-  <!-- 2. شاشة كلمة السر والظرف -->
-  <div id="pass-screen">
-    <form class="envelope-box" onsubmit="return unlockMain(event)">
-      <h2>يا باباتي... 💌</h2>
-      <p>في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...</p>
-      <input type="text" id="pass-input" placeholder="كلمة السر: My leo M" autocomplete="off">
-      <button type="submit" class="open-heart-btn">💗 افتح قلبي</button>
-      <p id="pass-error" style="color: red; margin-top: 10px; display: none;">كلمة السر غير صحيحة!</p>
-    </form>
-  </div>
-
-  <!-- 3. المحتوى الرئيسي للموقع -->
+  <!-- 2. المحتوى الرئيسي للموقع -->
   <div id="main-content">
     
     <div class="welcome-msg">
@@ -714,7 +936,7 @@
 
     <!-- مشغل الأغنية -->
     <div class="music-box">
-      <p style="font-size: 0.85rem; color: #ffd700; margin-bottom: 5px;">🎵 روبي - في عينيه</p>
+      <p style="font-size: 0.9rem; color: #ffd700; margin-bottom: 8px;">🎵 روبي - في عينيه</p>
       <audio id="audio-player" controls loop style="width: 100%; height: 35px;">
         <source src="song.mp3" type="audio/mpeg">
       </audio>
@@ -787,7 +1009,7 @@
     <button class="open-gift-btn" style="margin-top: 40px; width: 100%;" onclick="showEndScreen()">النهاية ✨</button>
   </div>
 
-  <!-- 4. الشاشة النهائية البيضاء -->
+  <!-- 3. الشاشة النهائية البيضاء -->
   <div id="end-screen">
     <h2 id="end-q1" style="color: #d63384; font-size: 1.8rem;">باباتي... 🤍</h2>
     <p id="end-q2" style="font-size: 1.2rem; margin: 15px 0 25px 0; color: #555;">بتعرف شو أكتر شي بتمناه؟</p>
@@ -802,26 +1024,12 @@
   </div>
 
   <script>
-    function goToPass() {
+    function openGift() {
       document.getElementById('intro-screen').style.display = 'none';
-      document.getElementById('pass-screen').style.display = 'flex';
-    }
-
-    function unlockMain(e) {
-      if (e) e.preventDefault();
-      var val = document.getElementById('pass-input').value.trim().toLowerCase();
+      document.getElementById('main-content').style.display = 'flex';
       
-      // قبول كل الصيغ لكلمة السر (my leo m, myleo m, myleom ...)
-      if (val.includes("my") && val.includes("leo")) {
-        document.getElementById('pass-screen').style.display = 'none';
-        document.getElementById('main-content').style.display = 'flex';
-        
-        var audio = document.getElementById('audio-player');
-        if (audio) { audio.play().catch(function(){}); }
-      } else {
-        document.getElementById('pass-error').style.display = 'block';
-      }
-      return false;
+      var audio = document.getElementById('audio-player');
+      if (audio) { audio.play().catch(function(){}); }
     }
 
     function triggerSecret() {
@@ -891,7 +1099,7 @@
       overflow-x: hidden;
     }
 
-    /* 1. الشاشة الأولى (الترحيبية) */
+    /* 1. الشاشة الترحيبية الأولى */
     #intro-screen {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -909,74 +1117,22 @@
       color: #ffd700;
       line-height: 1.8;
       max-width: 90%;
-      opacity: 0;
-      animation: fadeInSlow 3s forwards;
       margin-bottom: 30px;
       text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-    }
-    @keyframes fadeInSlow {
-      0% { opacity: 0; transform: translateY(10px); }
-      100% { opacity: 1; transform: translateY(0); }
     }
     .open-gift-btn {
       background: linear-gradient(135deg, #ffd700, #ffa500);
       color: #000;
       border: none;
-      padding: 12px 28px;
-      font-size: 1.1rem;
+      padding: 14px 30px;
+      font-size: 1.2rem;
       font-weight: bold;
       border-radius: 25px;
       cursor: pointer;
       box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
     }
 
-    /* 2. شاشة كلمة السر والظرف */
-    #pass-screen {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: linear-gradient(135deg, #ff9a9e, #fecfef);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 8888;
-      padding: 20px;
-      text-align: center;
-      color: #4a4a4a;
-    }
-    .envelope-box {
-      background: rgba(255, 255, 255, 0.9);
-      padding: 30px 20px;
-      border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-      max-width: 360px;
-      width: 100%;
-    }
-    .envelope-box h2 { color: #d63384; margin-bottom: 10px; }
-    .envelope-box p { font-size: 0.95rem; margin-bottom: 20px; color: #6c757d; }
-    .envelope-box input {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 2px solid #f78da7;
-      text-align: center;
-      font-size: 1.1rem;
-      margin-bottom: 15px;
-      outline: none;
-    }
-    .open-heart-btn {
-      background: #d63384;
-      color: white;
-      border: none;
-      padding: 12px;
-      width: 100%;
-      border-radius: 20px;
-      font-weight: bold;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    /* 3. المحتوى الرئيسي للموقع */
+    /* 2. المحتوى الرئيسي للموقع */
     #main-content {
       display: none;
       flex-direction: column;
@@ -1000,10 +1156,11 @@
     .music-box {
       background: rgba(255, 255, 255, 0.1);
       border-radius: 15px;
-      padding: 10px;
+      padding: 12px;
       width: 100%;
       text-align: center;
       margin-bottom: 30px;
+      border: 1px solid #ffd700;
     }
 
     /* البطاقات والصور */
@@ -1121,26 +1278,15 @@
 </head>
 <body>
 
-  <!-- 1. شاشة البداية والنجوم -->
+  <!-- 1. الشاشة الأولى (الترحيبية) -->
   <div id="intro-screen">
     <div class="fade-text">
       "في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️
     </div>
-    <button class="open-gift-btn" onclick="goToPass()">✨ افتح هديتك ✨</button>
+    <button class="open-gift-btn" onclick="openGift()">✨ افتح هديتك ✨</button>
   </div>
 
-  <!-- 2. شاشة كلمة السر والظرف -->
-  <div id="pass-screen">
-    <form class="envelope-box" onsubmit="return unlockMain(event)">
-      <h2>يا باباتي... 💌</h2>
-      <p>في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...</p>
-      <input type="text" id="pass-input" placeholder="كلمة السر: My leo M" autocomplete="off">
-      <button type="submit" class="open-heart-btn">💗 افتح قلبي</button>
-      <p id="pass-error" style="color: red; margin-top: 10px; display: none;">كلمة السر غير صحيحة!</p>
-    </form>
-  </div>
-
-  <!-- 3. المحتوى الرئيسي للموقع -->
+  <!-- 2. المحتوى الرئيسي للموقع -->
   <div id="main-content">
     
     <div class="welcome-msg">
@@ -1150,7 +1296,7 @@
 
     <!-- مشغل الأغنية -->
     <div class="music-box">
-      <p style="font-size: 0.85rem; color: #ffd700; margin-bottom: 5px;">🎵 روبي - في عينيه</p>
+      <p style="font-size: 0.9rem; color: #ffd700; margin-bottom: 8px;">🎵 روبي - في عينيه</p>
       <audio id="audio-player" controls loop style="width: 100%; height: 35px;">
         <source src="song.mp3" type="audio/mpeg">
       </audio>
@@ -1223,7 +1369,7 @@
     <button class="open-gift-btn" style="margin-top: 40px; width: 100%;" onclick="showEndScreen()">النهاية ✨</button>
   </div>
 
-  <!-- 4. الشاشة النهائية البيضاء -->
+  <!-- 3. الشاشة النهائية البيضاء -->
   <div id="end-screen">
     <h2 id="end-q1" style="color: #d63384; font-size: 1.8rem;">باباتي... 🤍</h2>
     <p id="end-q2" style="font-size: 1.2rem; margin: 15px 0 25px 0; color: #555;">بتعرف شو أكتر شي بتمناه؟</p>
@@ -1238,26 +1384,12 @@
   </div>
 
   <script>
-    function goToPass() {
+    function openGift() {
       document.getElementById('intro-screen').style.display = 'none';
-      document.getElementById('pass-screen').style.display = 'flex';
-    }
-
-    function unlockMain(e) {
-      if (e) e.preventDefault();
-      var val = document.getElementById('pass-input').value.trim().toLowerCase();
+      document.getElementById('main-content').style.display = 'flex';
       
-      // قبول كل الصيغ لكلمة السر (my leo m, myleo m, myleom ...)
-      if (val.includes("my") && val.includes("leo")) {
-        document.getElementById('pass-screen').style.display = 'none';
-        document.getElementById('main-content').style.display = 'flex';
-        
-        var audio = document.getElementById('audio-player');
-        if (audio) { audio.play().catch(function(){}); }
-      } else {
-        document.getElementById('pass-error').style.display = 'block';
-      }
-      return false;
+      var audio = document.getElementById('audio-player');
+      if (audio) { audio.play().catch(function(){}); }
     }
 
     function triggerSecret() {
@@ -1306,3 +1438,4 @@
   </script>
 </body>
 </html>
+
