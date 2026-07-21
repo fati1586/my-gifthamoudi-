@@ -13,17 +13,40 @@
     }
 
     body {
-      background-color: #0d0d15;
+      background: #090a0f url('https://www.transparenttextures.com/patterns/stardust.png');
       color: #ffffff;
       min-height: 100vh;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* 1. الشاشة الترحيبية الأولى */
+    /* خلفية النجوم المتحركة */
+    .stars-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: -1;
+    }
+    
+    .star {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle linear infinite;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: translateY(0); }
+      50% { opacity: 1; }
+      100% { opacity: 0.2; transform: translateY(-100px); }
+    }
+
+    /* 1. الشاشة الأولى (الترحيبية) */
     #intro-screen {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background: #090a0f;
+      background: rgba(9, 10, 15, 0.95);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -52,7 +75,55 @@
       box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
     }
 
-    /* 2. المحتوى الرئيسي للموقع */
+    /* 2. شاشة كلمة السر والظرف */
+    #pass-screen {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(13, 13, 21, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 8888;
+      padding: 20px;
+      text-align: center;
+    }
+    .envelope-box {
+      background: #181925;
+      border: 1px solid #d63384;
+      padding: 30px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(214, 51, 132, 0.2);
+      max-width: 360px;
+      width: 100%;
+    }
+    .envelope-box h2 { color: #ffd700; margin-bottom: 10px; }
+    .envelope-box p { font-size: 0.95rem; margin-bottom: 20px; color: #cbd5e1; }
+    .envelope-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #d63384;
+      background: #0d0d15;
+      color: #fff;
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      outline: none;
+    }
+    .open-heart-btn {
+      background: #d63384;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* 3. المحتوى الرئيسي للموقع */
     #main-content {
       display: none;
       flex-direction: column;
@@ -77,13 +148,14 @@
     /* البطاقات */
     .cards-container { width: 100%; }
     .card {
-      background: #181925;
+      background: rgba(24, 25, 37, 0.85);
       border-radius: 15px;
       padding: 20px;
       margin-bottom: 20px;
       border: 1px solid #333;
       box-shadow: 0 5px 15px rgba(0,0,0,0.3);
       text-align: center;
+      backdrop-filter: blur(5px);
     }
     .card-icon {
       font-size: 2rem;
@@ -109,16 +181,17 @@
       width: 100%;
     }
     .reason-item {
-      background: rgba(214, 51, 132, 0.15);
+      background: rgba(214, 51, 132, 0.2);
       border: 1px solid #d63384;
       padding: 14px;
       border-radius: 12px;
       font-size: 1rem;
+      backdrop-filter: blur(5px);
     }
 
     /* العداد والفرع الأصغر */
     .counter-box, .wish-box {
-      background: #181925;
+      background: rgba(24, 25, 37, 0.85);
       border: 1px solid #ffd700;
       border-radius: 15px;
       padding: 20px;
@@ -126,11 +199,12 @@
       text-align: center;
       margin-top: 25px;
       font-size: 1.05rem;
+      backdrop-filter: blur(5px);
     }
 
     /* الرسالة الطويلة */
     .long-letter {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.05);
       border-right: 3px solid #d63384;
       padding: 20px;
       margin-top: 30px;
@@ -138,6 +212,7 @@
       line-height: 1.9;
       font-size: 1rem;
       color: #f1f5f9;
+      backdrop-filter: blur(5px);
     }
 
     /* الزر المخفي المفاجأة */
@@ -192,15 +267,29 @@
 </head>
 <body>
 
+  <!-- خلفية النجوم -->
+  <div class="stars-bg" id="stars-container"></div>
+
   <!-- 1. الشاشة الأولى (الترحيبية) -->
   <div id="intro-screen">
     <div class="fade-text">
       "في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️
     </div>
-    <button class="open-gift-btn" onclick="openGift()">✨ افتح هديتك ✨</button>
+    <button class="open-gift-btn" onclick="goToPass()">✨ افتح هديتك ✨</button>
   </div>
 
-  <!-- 2. المحتوى الرئيسي للموقع -->
+  <!-- 2. شاشة كلمة السر -->
+  <div id="pass-screen">
+    <form class="envelope-box" onsubmit="return unlockMain(event)">
+      <h2>يا باباتي... 💌</h2>
+      <p>في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...</p>
+      <input type="text" id="pass-input" placeholder="كلمة السر: My leo M" autocomplete="off">
+      <button type="submit" class="open-heart-btn">💗 افتح قلبي</button>
+      <p id="pass-error" style="color: #ff6b6b; margin-top: 10px; display: none;">كلمة السر غير صحيحة!</p>
+    </form>
+  </div>
+
+  <!-- 3. المحتوى الرئيسي للموقع -->
   <div id="main-content">
     
     <div class="welcome-msg">
@@ -277,7 +366,7 @@
     <button class="open-gift-btn" style="margin-top: 40px; width: 100%;" onclick="showEndScreen()">النهاية ✨</button>
   </div>
 
-  <!-- 3. الشاشة النهائية البيضاء -->
+  <!-- 4. الشاشة النهائية البيضاء -->
   <div id="end-screen">
     <h2 id="end-q1" style="color: #d63384; font-size: 1.8rem;">باباتي... 🤍</h2>
     <p id="end-q2" style="font-size: 1.2rem; margin: 15px 0 25px 0; color: #555;">بتعرف شو أكتر شي بتمناه؟</p>
@@ -292,10 +381,37 @@
   </div>
 
   <script>
-    function openGift() {
+    // إنشاء النجوم بشكل ديناميكي
+    const starsContainer = document.getElementById('stars-container');
+    for (let i = 0; i < 50; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.width = Math.random() * 3 + 'px';
+      star.style.height = star.style.width;
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    function goToPass() {
       document.getElementById('intro-screen').style.display = 'none';
-      document.getElementById('main-content').style.display = 'flex';
-      window.scrollTo(0, 0);
+      document.getElementById('pass-screen').style.display = 'flex';
+    }
+
+    function unlockMain(e) {
+      if (e) e.preventDefault();
+      var val = document.getElementById('pass-input').value.trim().toLowerCase();
+      
+      // قبول كل الصيغ لكلمة السر (my leo m, myleo m, myleom ...)
+      if (val.includes("my") && val.includes("leo")) {
+        document.getElementById('pass-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'flex';
+        window.scrollTo(0, 0);
+      } else {
+        document.getElementById('pass-error').style.display = 'block';
+      }
+      return false;
     }
 
     function triggerSecret() {
@@ -343,5 +459,5 @@
     }
   </script>
 </body>
-      </html>
+</html>
 
