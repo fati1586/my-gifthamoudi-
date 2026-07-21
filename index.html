@@ -1,946 +1,347 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>هدية لباباتي ❤️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حمودي & بنوتك ✨❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-<link rel="stylesheet" href="style.css">
+    body {
+      background-color: #0d0d15;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    /* 1. الشاشة الترحيبية الأولى */
+    #intro-screen {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #090a0f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+      text-align: center;
+    }
+    .fade-text {
+      font-size: 1.3rem;
+      color: #ffd700;
+      line-height: 1.8;
+      max-width: 90%;
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+    .open-gift-btn {
+      background: linear-gradient(135deg, #ffd700, #ffa500);
+      color: #000;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
 
+    /* 2. المحتوى الرئيسي للموقع */
+    #main-content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 15px 80px 15px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .welcome-msg {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid #ffd700;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      line-height: 1.8;
+      color: #ffe699;
+      font-size: 1.05rem;
+    }
+
+    /* البطاقات */
+    .cards-container { width: 100%; }
+    .card {
+      background: #181925;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #333;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .card-text {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+    }
+
+    /* قسم ليش بحبك */
+    .section-title {
+      font-size: 1.4rem;
+      color: #ffd700;
+      margin: 30px 0 15px 0;
+      text-align: center;
+    }
+    .reasons-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    .reason-item {
+      background: rgba(214, 51, 132, 0.15);
+      border: 1px solid #d63384;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    /* العداد والفرع الأصغر */
+    .counter-box, .wish-box {
+      background: #181925;
+      border: 1px solid #ffd700;
+      border-radius: 15px;
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      margin-top: 25px;
+      font-size: 1.05rem;
+    }
+
+    /* الرسالة الطويلة */
+    .long-letter {
+      background: rgba(255, 255, 255, 0.03);
+      border-right: 3px solid #d63384;
+      padding: 20px;
+      margin-top: 30px;
+      border-radius: 0 15px 15px 0;
+      line-height: 1.9;
+      font-size: 1rem;
+      color: #f1f5f9;
+    }
+
+    /* الزر المخفي المفاجأة */
+    .secret-btn-container { margin-top: 40px; text-align: center; }
+    .secret-btn {
+      background: #334155;
+      color: #cbd5e1;
+      border: 1px dashed #94a3b8;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* شاشة النهاية البيضاء */
+    #end-screen {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: #ffffff;
+      color: #333;
+      z-index: 10000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .end-btn {
+      background: #d63384;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    .heart-fall {
+      position: fixed;
+      font-size: 1.5rem;
+      animation: fall 3s linear forwards;
+      pointer-events: none;
+      z-index: 99999;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
 </head>
-
 <body>
 
-<!-- النجوم -->
-<div class="stars"></div>
-
-<!-- الصفحة الأولى -->
-<section id="welcome" class="page active">
-
-<h1 class="fade">
-
-في شخص بالعالم...
-<br><br>
-
-قدر يغير حياتي كلها...
-<br><br>
-
-واليوم حبيت قله شي من قلبي... ❤️
-
-</h1>
-
-<button id="giftBtn">
-✨ افتح هديتك ✨
-</button>
-
-</section>
-
-<!-- كلمة السر -->
-
-<section id="password" class="page">
-
-<h2>
-يا باباتي... 💌
-</h2>
-
-<p>
-
-في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...
-
-</p>
-
-<input
-type="password"
-id="pass"
-placeholder="كلمة السر">
-
-<button id="openHeart">
-
-💗 افتح قلبي
-
-</button>
-
-<p id="error"></p>
-
-</section>
-
-<!-- الظرف -->
-
-<section id="letter" class="page">
-
-<div class="envelope">
-
-💌
-
-</div>
-
-<button id="openLetter">
-
-افتح الظرف
-
-</button>
-
-<div id="message">
-
-<h2>
-
-مرحبا حمودي 🤍
-
-</h2>
-
-<p>
-
-إذا عم تقرا هالكلمات...
-
-فأكيد بنوتك مشتاقتلك قد الدنيا...
-
-وعملتلك هالهدية لأنك أغلى إنسان بحياتي.
-
-</p>
-
-<button id="continue">
-
-كمل ❤️
-
-</button>
-
-</div>
-
-</section>
-
-<!-- البطاقات -->
-
-<section id="cards" class="page">
-
-<div class="card">
-
-لو كانت المسافات بتحكي...
-كانت قالتلك قديش بنوتك مشتاقتلك كل يوم. ❤️
-
-</div>
-
-<div class="card">
-
-يمكن ما فيني شوفك كل يوم...
-بس كل يوم بشوفك بقلبي.
-
-</div>
-
-<div class="card">
-
-كل ما ناديتني (بنوتي)...
-بحس إني ملكت الدنيا كلها.
-
-</div>
-
-<div class="card">
-
-إنت مو نصيبي وبس...
-إنت دعائي يلي استجابو ربي.
-
-</div>
-
-<div class="card">
-
-قديش نفسي أترك كل هالمسافات...
-وأركض لعندك بدون ما قول ولا كلمة...
-وأضل بحضنك وبس.
-
-</div>
-
-<button id="nextLove">
-
-❤️ كمل ❤️
-
-</button>
-
-</section>
-
-<script src="script.js"></script>
-
+  <!-- 1. الشاشة الأولى (الترحيبية) -->
+  <div id="intro-screen">
+    <div class="fade-text">
+      "في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️
+    </div>
+    <button class="open-gift-btn" onclick="openGift()">✨ افتح هديتك ✨</button>
+  </div>
+
+  <!-- 2. المحتوى الرئيسي للموقع -->
+  <div id="main-content">
+    
+    <div class="welcome-msg">
+      مرحبا حمودي... 🤍<br>
+      إذا عم تقرا هالكلمات... فأكيد بنوتك مشتاقتلك قد الدنيا... وعملتلك هالهدية لأنك أغلى إنسان بحياتي.
+    </div>
+
+    <!-- البطاقات -->
+    <div class="cards-container">
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <div class="card-text">لو كانت المسافات بتحكي... كانت قالتلك قديش بنوتك مشتاقتلك كل يوم.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌅</div>
+        <div class="card-text">يمكن ما فيني شوفك كل يوم... بس كل يوم بشوفك بقلبي.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🫶</div>
+        <div class="card-text">كل ما ناديتني (بنوتي)... بحس إني ملكت الدنيا كلها.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌹</div>
+        <div class="card-text">إنت مو نصيبي وبس... إنت دعائي يلي استجابو ربي.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🫂</div>
+        <div class="card-text">قديش نفسي أترك كل هالمسافات... وأركض لعندك بدون ما قول ولا كلمة... وأضل بحضنك وبس.</div>
+      </div>
+    </div>
+
+    <!-- ليش بحبك -->
+    <h3 class="section-title">ليش بحبك؟ ❤️</h3>
+    <div class="reasons-grid">
+      <div class="reason-item">❤️ لأنك بتحسسني بالأمان.</div>
+      <div class="reason-item">❤️ لأنك بتسمعني.</div>
+      <div class="reason-item">❤️ لأنك بتضحكني.</div>
+      <div class="reason-item">❤️ لأنك بتحبني متل ما أنا.</div>
+      <div class="reason-item">❤️ لأنك سندي.</div>
+      <div class="reason-item">❤️ لأنك بيتي حتى لو بينا آلاف الكيلومترات.</div>
+    </div>
+
+    <!-- العداد -->
+    <div class="counter-box">
+      من يوم ما دخلت حياتي... وأنا كل يوم بحبك أكتر. ❤️
+    </div>
+
+    <!-- حلمي -->
+    <div class="wish-box">
+      <h4 style="color: #ffd700; margin-bottom: 8px;">حلمي... 💍</h4>
+      <p style="font-size: 0.95rem; line-height: 1.6;">إنو يجي اليوم... يلي افتح فيه عيوني... وألاقيك قدامي... مو ورا شاشة.</p>
+    </div>
+
+    <!-- الرسالة الطويلة -->
+    <div class="long-letter">
+      <strong>قلوبي حمودي ...</strong><br><br>
+      بعرف إنو خمس سنين مو شوي... وكل يوم مرق كان فيه اشتياق.<br>
+      بس ولا مرة حسيت إنو المسافة خلت حبي يقل... بالعكس... كل يوم كنت بحبك أكتر من اليوم اللي قبله.<br>
+      شكراً لأنك كنت الأمان... والحنية... والضحكة... وكل الأشياء الحلوة بحياتي.<br>
+      يمكن أنا بالمغرب... وإنت بسوريا... بس قلبي من أول يوم اختار يكون عندك.<br>
+      وإذا سألتني شو أكبر أمنية عندي... رح قلك... أشوفك... وأحضنك... وأقلك هالحكي كله وأنا عم طالع بعيونك.<br><br>
+      بحبك يا باباتي... حب ما بينوصف... والله يديمك إلي العمر كله. ❤️
+    </div>
+
+    <!-- الزر المخفي المفاجأة -->
+    <div class="secret-btn-container">
+      <button class="secret-btn" onclick="triggerSecret()">ممنوع تضغط هون 😒</button>
+    </div>
+
+    <button class="open-gift-btn" style="margin-top: 40px; width: 100%;" onclick="showEndScreen()">النهاية ✨</button>
+  </div>
+
+  <!-- 3. الشاشة النهائية البيضاء -->
+  <div id="end-screen">
+    <h2 id="end-q1" style="color: #d63384; font-size: 1.8rem;">باباتي... 🤍</h2>
+    <p id="end-q2" style="font-size: 1.2rem; margin: 15px 0 25px 0; color: #555;">بتعرف شو أكتر شي بتمناه؟</p>
+    <button class="end-btn" id="wish-btn" onclick="revealFinalWish()">اضغط هون 🤍</button>
+    
+    <div id="final-wish-text" style="display: none; margin-top: 30px;">
+      <p style="font-size: 1.3rem; color: #d63384; font-weight: bold; line-height: 1.8;">
+        إنو أول حضن بينا... يعوض كل هالخمس سنين اشتياق. 🥹❤️
+      </p>
+      <p style="margin-top: 25px; font-weight: bold; color: #666;">بحبك للأبد... من بنوتك</p>
+    </div>
+  </div>
+
+  <script>
+    function openGift() {
+      document.getElementById('intro-screen').style.display = 'none';
+      document.getElementById('main-content').style.display = 'flex';
+      window.scrollTo(0, 0);
+    }
+
+    function triggerSecret() {
+      alert("ههههه بعرفك فضولي 😂❤️\n\nبس كنت بدي قلك شغلة أخيرة...\nإذا رجعت فيني الدنيا ألف مرة...\nكل مرة رح اختارك إنت... يا باباتي. 🤍");
+    }
+
+    function showEndScreen() {
+      document.getElementById('main-content').style.display = 'none';
+      document.getElementById('end-screen').style.display = 'flex';
+      createFlowers();
+    }
+
+    function revealFinalWish() {
+      document.getElementById('wish-btn').style.display = 'none';
+      document.getElementById('final-wish-text').style.display = 'block';
+      createHearts();
+    }
+
+    function createFlowers() {
+      for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+          let flower = document.createElement('div');
+          flower.classList.add('heart-fall');
+          flower.innerText = '🌸';
+          flower.style.left = Math.random() * 100 + 'vw';
+          flower.style.animationDuration = (Math.random() * 2 + 2) + 's';
+          document.body.appendChild(flower);
+          setTimeout(() => flower.remove(), 3000);
+        }, i * 150);
+      }
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          let heart = document.createElement('div');
+          heart.classList.add('heart-fall');
+          heart.innerText = '💖';
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 100);
+      }
+    }
+  </script>
 </body>
+      </html>
 
-</html>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Cairo',sans-serif;
-}
-
-body{
-background:#000;
-overflow-x:hidden;
-color:#fff;
-}
-
-/* الصفحات */
-
-.page{
-width:100%;
-min-height:100vh;
-display:none;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-padding:30px;
-text-align:center;
-position:relative;
-}
-
-.active{
-display:flex;
-}
-
-/* النجوم */
-
-.stars{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:#000;
-overflow:hidden;
-z-index:-1;
-}
-
-.stars::before,
-.stars::after{
-content:"";
-position:absolute;
-width:2px;
-height:2px;
-background:white;
-box-shadow:
-30px 80px white,
-100px 200px white,
-180px 100px white,
-250px 320px white,
-320px 120px white,
-400px 250px white,
-500px 100px white,
-600px 300px white,
-700px 150px white,
-800px 350px white,
-900px 180px white,
-1000px 70px white,
-1100px 240px white,
-1200px 130px white,
-1300px 330px white;
-animation:starsMove 8s linear infinite;
-}
-
-@keyframes starsMove{
-
-0%{
-transform:translateY(0);
-opacity:.4;
-}
-
-50%{
-opacity:1;
-}
-
-100%{
-transform:translateY(-40px);
-opacity:.4;
-}
-/*======================
-      البطاقات
-=======================*/
-
-#cards{
-background:linear-gradient(180deg,#000,#111,#1a1a1a);
-padding-top:80px;
-padding-bottom:80px;
-}
-
-.card{
-
-width:90%;
-max-width:750px;
-
-background:rgba(255,255,255,.08);
-
-border:1px solid rgba(255,255,255,.15);
-
-backdrop-filter:blur(12px);
-
-border-radius:25px;
-
-padding:30px;
-
-margin:25px auto;
-
-font-size:24px;
-
-line-height:2;
-
-box-shadow:0 0 25px rgba(255,105,180,.2);
-
-transition:.5s;
-
-animation:showCard 1s ease;
-
-}
-
-.card:hover{
-
-transform:translateY(-8px) scale(1.02);
-
-box-shadow:0 0 35px rgba(255,105,180,.5);
-
-}
-
-@keyframes showCard{
-
-from{
-
-opacity:0;
-
-transform:translateY(60px);
-
-}
-
-to{
-
-opacity:1;
-
-transform:translateY(0);
-
-}
-
-}
-
-/*======================
-     قسم ليش بحبك
-=======================*/
-
-.love-section{
-
-background:#111;
-
-padding:80px 20px;
-
-}
-
-.love-title{
-
-font-size:42px;
-
-margin-bottom:50px;
-
-color:#ff8ec7;
-
-}
-
-.reason{
-
-width:90%;
-
-max-width:650px;
-
-margin:20px auto;
-
-padding:22px;
-
-border-radius:20px;
-
-background:#1d1d1d;
-
-border-left:6px solid hotpink;
-
-font-size:22px;
-
-transition:.4s;
-
-}
-
-.reason:hover{
-
-transform:scale(1.03);
-
-background:#292929;
-
-}
-
-/*======================
-      العداد
-=======================*/
-
-.counter{
-
-margin-top:80px;
-
-font-size:28px;
-
-line-height:2;
-
-color:white;
-
-}
-
-.time{
-
-font-size:38px;
-
-font-weight:bold;
-
-color:#ff7dbf;
-
-margin-top:20px;
-
-}
-
-/*======================
-       حلمي
-=======================*/
-
-.dream{
-
-margin-top:90px;
-
-padding:35px;
-
-border-radius:30px;
-
-background:rgba(255,255,255,.08);
-
-max-width:800px;
-
-}
-
-.dream h2{
-
-margin-bottom:20px;
-
-color:#ff9bcf;
-
-}
-
-.dream p{
-
-font-size:24px;
-
-line-height:2;
-
-}
-
-/*======================
-     الرسالة الطويلة
-=======================*/
-
-.long-message{
-
-margin-top:90px;
-
-max-width:900px;
-
-padding:40px;
-
-border-radius:30px;
-
-background:rgba(255,255,255,.05);
-
-font-size:23px;
-
-line-height:2.3;
-
-}
-
-/*======================
-      النهاية
-=======================*/
-
-.end{
-
-background:white;
-
-color:#444;
-
-min-height:100vh;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-flex-direction:column;
-
-text-align:center;
-
-padding:40px;
-
-}
-
-.end h1{
-
-color:#ff5fa5;
-
-font-size:48px;
-
-margin-bottom:30px;
-
-}
-
-.end p{
-
-font-size:28px;
-
-line-height:2;
-
-}
-
-.final-btn{
-
-background:#ff6cab;
-
-color:white;
-
-margin-top:35px;
-
-}
-
-.final-btn:hover{
-
-background:#ff4b9b;
-
-}
-
-.hidden-btn{
-
-margin-top:25px;
-
-background:#444;
-
-}
-
-.hidden-btn:hover{
-
-background:#222;
-
-}
-
-/*======================
-   وردات متساقطة
-=======================*/
-
-.flower{
-
-position:fixed;
-
-top:-50px;
-
-font-size:30px;
-
-animation:fall linear infinite;
-
-opacity:.8;
-
-}
-
-@keyframes fall{
-
-0%{
-
-transform:translateY(-50px) rotate(0deg);
-
-}
-
-100%{
-
-transform:translateY(120vh) rotate(360deg);
-
-}
-const welcome = document.getElementById("welcome");
-const password = document.getElementById("password");
-const letter = document.getElementById("letter");
-const cards = document.getElementById("cards");
-
-const giftBtn = document.getElementById("giftBtn");
-const openHeart = document.getElementById("openHeart");
-const openLetter = document.getElementById("openLetter");
-const continueBtn = document.getElementById("continue");
-
-const message = document.getElementById("message");
-const error = document.getElementById("error");
-
-giftBtn.onclick = () => {
-welcome.classList.remove("active");
-password.classList.add("active");
-};
-
-openHeart.onclick = () => {
-
-const pass = document.getElementById("pass").value.trim();
-
-if(pass === "My leo M"){
-
-password.classList.remove("active");
-letter.classList.add("active");
-
-}else{
-
-error.innerHTML="❌ كلمة السر غير صحيحة";
-
-}
-
-};
-
-openLetter.onclick = ()=>{
-
-message.style.display="block";
-
-openLetter.style.display="none";
-
-};
-
-continueBtn.onclick=()=>{
-
-letter.classList.remove("active");
-
-cards.classList.add("active");
-
-window.scrollTo(0,0);
-
-};
-
-/*==========================
-     عداد الحب
-==========================*/
-
-const startDate = new Date("2021-07-20");
-
-function updateCounter(){
-
-const now=new Date();
-
-const diff=now-startDate;
-
-const days=Math.floor(diff/(1000*60*60*24));
-
-const years=Math.floor(days/365);
-
-const months=Math.floor((days%365)/30);
-
-const remain=days-(years*365+months*30);
-
-const counter=document.getElementById("counter");
-
-if(counter){
-
-counter.innerHTML=
-
-years+" سنة ❤️ "
-
-+
-
-months+" شهر ❤️ "
-
-+
-
-remain+" يوم";
-
-}
-
-}
-
-setInterval(updateCounter,1000);
-
-updateCounter();
-
-/*==========================
-   زر النهاية
-==========================*/
-
-const finalBtn=document.getElementById("finalBtn");
-
-if(finalBtn){
-
-finalBtn.onclick=function(){
-
-document.getElementById("finalText").innerHTML=
-
-"🥹❤️<br><br>إنو أول حضن بينا... يعوض كل هالخمس سنين اشتياق.<br><br>بحبك للأبد... من بنوتك ❤️";
-
-};
-
-}
-
-/*==========================
-    الزر المخفي
-==========================*/
-
-const hidden=document.getElementById("hiddenBtn");
-
-if(hidden){
-
-hidden.onclick=function(){
-
-alert("😂❤️ ههههه بعرفك فضولي\n\nبس كنت بدي قلك شغلة أخيرة...\n\nإذا رجعت فيني الدنيا ألف مرة...\nكل مرة رح اختارك إنت... يا باباتي 🤍");
-
-};
-
-}
-
-/*==========================
-   ورود متساقطة
-==========================*/
-
-function flowers(){
-
-const flower=document.createElement("div");
-
-flower.className="flower";
-
-flower.innerHTML="🌸";
-
-flower.style.left=Math.random()*100+"vw";
-
-flower.style.animationDuration=5+Math.random()*5+"s";
-
-document.body.appendChild(flower);
-
-setTimeout(()=>{
-
-flower.remove();
-
-},10000);
-
-}
-
-setInterval(flowers,600);
-
-/*==========================
-     قلوب متحركة
-==========================*/
-
-function heart(){
-
-const h=document.createElement("div");
-
-h.innerHTML="❤️";
-
-h.style.position="fixed";
-
-h.style.left=Math.random()*100+"vw";
-
-h.style.bottom="-30px";
-
-h.style.fontSize=(20+Math.random()*20)+"px";
-
-h.style.animation="up 5s linear";
-
-document.body.appendChild(h);
-
-setTimeout(()=>{
-
-h.remove();
-
-},5000);
-
-}
-
-setInterval(heart,900);
-
-const style=document.createElement("style");
-
-style.innerHTML=`
-
-@keyframes up{
-
-0%{
-
-transform:translateY(0);
-
-opacity:1;
-
-}
-
-100%{
-
-transform:translateY(-120vh);
-
-opacity:0;
-
-}
-
-}
-
-`;
-
-document.head.appendChild(style);<script src="script.js"></script>
-<!-- قسم ليش بحبك -->
-
-<section class="love-section">
-
-<h1 class="love-title">
-ليش بحبك؟ ❤️
-</h1>
-
-<div class="reason">❤️ لأنك بتحسسني بالأمان.</div>
-
-<div class="reason">❤️ لأنك بتسمعني.</div>
-
-<div class="reason">❤️ لأنك بتضحكني.</div>
-
-<div class="reason">❤️ لأنك بتحبني متل ما أنا.</div>
-
-<div class="reason">❤️ لأنك سندي.</div>
-
-<div class="reason">❤️ لأنك بيتي حتى لو بينا آلاف الكيلومترات.</div>
-
-</section>
-
-<!-- العداد -->
-
-<section class="page active">
-
-<div class="counter">
-
-<h2>
-
-من يوم ما دخلت حياتي...
-وأنا كل يوم بحبك أكتر ❤️
-
-</h2>
-
-<div id="counter" class="time"></div>
-
-</div>
-
-</section>
-
-<!-- حلمي -->
-
-<section class="page active">
-
-<div class="dream">
-
-<h2>
-
-💍 حلمي...
-
-</h2>
-
-<p>
-
-إنو يجي اليوم...
-يلي افتح فيه عيوني...
-وألاقيك قدامي...
-مو ورا شاشة. ❤️
-
-</p>
-
-</div>
-
-</section>
-
-<!-- الرسالة الطويلة -->
-
-<section class="page active">
-
-<div class="long-message">
-
-<h2>
-
-💌 قلوبي حمودي...
-
-</h2>
-
-<p>
-
-بعرف إنو خمس سنين مو شوي...
-وكل يوم مرق كان فيه اشتياق.
-
-<br><br>
-
-بس ولا مرة حسيت إنو المسافة خلت حبي يقل...
-
-بالعكس...
-
-كل يوم كنت بحبك أكتر من اليوم اللي قبله.
-
-<br><br>
-
-شكراً لأنك كنت الأمان...
-والحنية...
-والضحكة...
-وكل الأشياء الحلوة بحياتي.
-
-<br><br>
-
-يمكن أنا بالمغرب...
-وإنت بسوريا...
-
-بس قلبي من أول يوم اختار يكون عندك.
-
-<br><br>
-
-وإذا سألتني شو أكبر أمنية عندي...
-
-رح قلك...
-
-أشوفك...
-
-وأحضنك...
-
-وأقلك هالحكي كله وأنا عم طالع بعيونك.
-
-<br><br>
-
-بحبك يا باباتي...
-حب ما بينوصف...
-والله يديمك إلي العمر كله. ❤️
-
-</p>
-
-</div>
-
-</section>
-
-<!-- النهاية -->
-
-<section class="end">
-
-<h1>
-
-باباتي... 🤍
-
-</h1>
-
-<p>
-
-بتعرف شو أكتر شي بتمناه؟
-
-</p>
-
-<button
-id="finalBtn"
-class="final-btn">
-
-اضغط هون 🤍
-
-</button>
-
-<p
-id="finalText"
-style="margin-top:40px;font-size:28px;">
-
-</p>
-
-<button
-id="hiddenBtn"
-class="hidden-btn">
-
-😒 ممنوع تضغط هون
-
-</button>
-
-</section>
-}
