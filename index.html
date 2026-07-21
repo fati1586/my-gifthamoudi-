@@ -1,382 +1,925 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>هدية حمودي ❤️</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0b0e14; color: white; text-align: center; overflow-x: hidden; }
-        
-        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
-        .star { position: absolute; background: white; width: 2px; height: 2px; border-radius: 50%; opacity: 0.6; }
-        
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        
-        .section { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px 0; }
-        
-        h1, h2, h3 { color: #ff8fa3; text-shadow: 0 0 10px rgba(255, 77, 109, 0.5); }
-        
-        button { padding: 14px 28px; background: #ff4d6d; color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 1.1rem; margin-top: 15px; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4); }
-        button:hover { background: #ff1e46; transform: scale(1.05); }
-        
-        input { padding: 14px; border-radius: 12px; border: 1px solid #ff8fa3; background: #1a0b12; color: white; width: 85%; max-width: 300px; text-align: center; font-size: 1.1rem; margin-bottom: 10px; }
-        
-        .card { background: rgba(45, 22, 32, 0.7); padding: 20px; margin: 15px 0; border-radius: 18px; border: 1px solid #ff4d6d; width: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-        .card img { width: 100%; border-radius: 12px; margin-bottom: 12px; }
-        
-        .hidden { display: none !important; }
-        
-        .reasons-list { text-align: right; list-style: none; padding: 0; font-size: 1.1rem; line-height: 2; }
-        
-        /* Ending Screen */
-        .white-screen { background: #ffffff; color: #333; min-height: 100vh; padding: 40px 20px; }
-        .white-screen h1 { color: #d11a2d; text-shadow: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Leo M ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0b0b12;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 15px 120px 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* خلفية النجوم المتحركة */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: -1;
+    }
+
+    /* عنوان الموقع */
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.3);
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+    }
+
+    /* مشغل الموسيقى */
+    .music-box {
+      background: rgba(20, 20, 33, 0.85);
+      border: 1px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      padding: 12px 20px;
+      border-radius: 25px;
+      margin-bottom: 25px;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      width: 100%;
+      max-width: 380px;
+    }
+    .music-title {
+      font-size: 0.95rem;
+      color: #ffd700;
+      margin-bottom: 8px;
+    }
+
+    /* معرض الصور */
+    .gallery-title {
+      font-size: 1.5rem;
+      color: #fff;
+      margin: 15px 0 15px 0;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .photo-card {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #141421;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+
+    /* زر الإعجاب (Like Button) */
+    .like-section {
+      margin-top: 35px;
+      text-align: center;
+    }
+
+    .like-btn {
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 65, 108, 0.5);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .like-btn:active {
+      transform: scale(0.92);
+    }
+
+    .heart-pop {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatUp 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(1.8);
+      }
+    }
+
+    .footer-msg {
+      margin-top: 25px;
+      text-align: center;
+      color: #ffd700;
+      font-size: 1.2rem;
+    }
+  </style>
 </head>
 <body>
 
-    <div class="stars" id="stars"></div>
+  <div class="stars"></div>
 
-    <div class="container">
-        <!-- 1. Intro Section -->
-        <div id="intro-section" class="section">
-            <h1>"في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️</h1>
-            <button onclick="scrollToPassword()">✨ افتح هديتك ✨</button>
-        </div>
+  <header>
+    <h1>M & F ✨</h1>
+    <p class="subtitle">I Love You ❤️</p>
+  </header>
 
-        <!-- 2. Password Section -->
-        <div id="password-section" class="section">
-            <div class="card" style="background: linear-gradient(135deg, #ffe6e9, #ffafbd); color: #333;">
-                <h1 style="color: #d11a2d; text-shadow: none;">يا باباتي... 💌</h1>
-                <p style="font-weight: 500;">في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...</p>
-                <input type="password" id="passInput" placeholder="كلمة السر...">
-                <br>
-                <button onclick="checkPass()">💗 افتح قلبي</button>
-                <p id="error" style="color: #d11a2d; font-weight: bold; margin-top: 10px;"></p>
-            </div>
-        </div>
+  <!-- مشغل مقطع أغنية روبي -->
+  <div class="music-box">
+    <div class="music-title">🎵 روبي - في عينيه (لما جت عيونه في عينيا)</div>
+    <audio controls loop style="width: 100%; height: 35px;">
+      <source src="رابط_الملف_الصوتي_هنا.mp3" type="audio/mpeg">
+      المتصفح لا يدعم التشغيل.
+    </audio>
+  </div>
 
-        <!-- 3. Main Content (Hidden until password is correct) -->
-        <div id="main-content" class="hidden">
-            <h2>مرحبا حمودي... 🤍</h2>
-            <p style="font-size: 1.1rem; line-height: 1.6;">إذا عم تقرا هالكلمات... فأكيد بنوتك مشتاقتلك قد الدنيا... وعملتلك هالهدية لأنك أغلى إنسان بحياتي.</p>
-            
-            <!-- Audio Placeholder -->
-            <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
-            
-            <div class="card">
-                <img src="https://picsum.photos/400/300?1" alt="إيدين ماسكين بعض">
-                <p>لو كانت المسافات بتحكي... كانت قالتلك قديش بنوتك مشتاقتلك كل يوم.</p>
-            </div>
+  <h2 class="gallery-title">ذكرياتنا الجميلة 💖</h2>
 
-            <div class="card">
-                <img src="https://picsum.photos/400/300?2" alt="غروب">
-                <p>يمكن ما فيني شوفك كل يوم... بس كل يوم بشوفك بقلبي.</p>
-            </div>
-
-            <div class="card">
-                <img src="https://picsum.photos/400/300?3" alt="قلب بالإيد">
-                <p>كل ما ناديتني (بنوتي)... بحس إني ملكت الدنيا كلها.</p>
-            </div>
-
-            <div class="card">
-                <img src="https://picsum.photos/400/300?4" alt="ورد">
-                <p>إنت مو نصيبي وبس... إنت دعائي يلي استجابو ربي.</p>
-            </div>
-
-            <div class="card">
-                <img src="https://picsum.photos/400/300?5" alt="حضن">
-                <p>قديش نفسي أترك كل هالمسافات... وأركض لعندك بدون ما قول ولا كلمة... وأضل بحضنك وبس.</p>
-            </div>
-
-            <div class="card">
-                <h3>ليش بحبك؟</h3>
-                <ul class="reasons-list">
-                    <li>❤️ لأنك بتحسسني بالأمان.</li>
-                    <li>❤️ لأنك بتسمعني.</li>
-                    <li>❤️ لأنك بتضحكني.</li>
-                    <li>❤️ لأنك بتحبني متل ما أنا.</li>
-                    <li>❤️ لأنك سندي.</li>
-                    <li>❤️ لأنك بيتي حتى لو بينا آلاف الكيلومترات.</li>
-                </ul>
-            </div>
-
-            <div id="counter" class="card" style="font-weight: bold; font-size: 1.2rem; color: #ffccd5;"></div>
-
-            <div class="card">
-                <h3>حلمي...</h3>
-                <p>إنو يجي اليوم... يلي افتح فيه عيوني... وألاقيك قدامي... مو ورا شاشة.</p>
-            </div>
-
-            <div class="card">
-                <p style="line-height: 1.8; font-size: 1.05rem;">قلوبي حمودي ... بعرف إنو خمس سنين مو شوي... وكل يوم مرق كان فيه اشتياق. بس ولا مرة حسيت إنو المسافة خلت حبي يقل... بالعكس... كل يوم كنت بحبك أكتر من اليوم اللي قبله. شكراً لأنك كنت الأمان... والحنية... والضحكة... وكل الأشياء الحلوة بحياتي. يمكن أنا بالمغرب... وإنت بسوريا... بس قلبي من أول يوم اختار يكون عندك. وإذا سألتني شو أكبر أمنية عندي... رح قلك... أشوفك... وأحضنك... وأقلك هالحكي كله وأنا عم طالع بعيونك. بحبك يا باباتي... حب ما بينوصف... والله يديمك إلي العمر كله. ❤️</p>
-            </div>
-
-            <button onclick="goToEnding()">التالي 🤍</button>
-            <br><br>
-            <button onclick="easterEgg()" style="background: #222; font-size: 0.85rem; border: 1px solid #444;">ممنوع تضغط هون 😒</button>
-        </div>
-
-        <!-- 4. Final Ending Screen -->
-        <div id="ending-screen" class="hidden white-screen">
-            <h1>باباتي...</h1>
-            <p style="font-size: 1.2rem;">بتعرف شو أكتر شي بتمناه؟</p>
-            <button id="finalBtn" onclick="revealLast()">اضغط هون 🤍</button>
-            
-            <div id="finalMsg" class="hidden" style="margin-top: 30px;">
-                <p style="font-size: 1.5rem; color: #d11a2d; line-height: 1.6; font-weight: bold;">إنو أول حضن بينا... يعوض كل هالخمس سنين اشتياق. 🥹❤️</p>
-                <p style="font-size: 1.2rem; margin-top: 20px;">بحبك للأبد... من بنوتك</p>
-            </div>
-        </div>
+  <div class="gallery-grid">
+    <div class="photo-card">
+      <img src="https://i.ibb.co/3y5kRfXK/file-0000000023b471f5ac29c4f16b717176.png" alt="Memory 1">
     </div>
 
-    <script>
-        // Stars generation
-        const starContainer = document.getElementById('stars');
-        for (let i = 0; i < 60; i++) {
-            let s = document.createElement('div');
-            s.className = 'star';
-            s.style.left = Math.random() * 100 + 'vw';
-            s.style.top = Math.random() * 100 + 'vh';
-            starContainer.appendChild(s);
-        }
+    <div class="photo-card">
+      <img src="https://i.ibb.co/F489JJzP/file-00000000821081f4b4cc03558d6a6324.png" alt="Memory 2">
+    </div>
 
-        // Navigation & Logic
-        function scrollToPassword() {
-            document.getElementById('password-section').scrollIntoView({ behavior: 'smooth' });
-        }
+    <div class="photo-card">
+      <img src="https://i.ibb.co/6JFY3gxy/IMG-20260721-002955.jpg" alt="Memory 3">
+    </div>
+  </div>
 
-        function checkPass() {
-            const pass = document.getElementById('passInput').value;
-            if (pass === "My leo M") {
-                document.getElementById('password-section').classList.add('hidden');
-                document.getElementById('intro-section').classList.add('hidden');
-                document.getElementById('main-content').classList.remove('hidden');
-                
-                // Play music if available
-                const music = document.getElementById('bgMusic');
-                if(music) { music.play().catch(() => {}); }
-                
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                document.getElementById('error').innerText = "كلمة السر خاطئة يا قلبي!";
-            }
-        }
+  <!-- زر إرسال القلوب والإعجاب -->
+  <div class="like-section">
+    <button class="like-btn" onclick="sendLove(event)">
+      <span>❤️ نحبك</span>
+      <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
+    </button>
+  </div>
 
-        function easterEgg() {
-            alert("ههههه بعرفك فضولي 😂❤️ بس كنت بدي قلك شغلة أخيرة... إذا رجعت فيني الدنيا ألف مرة... كل مرة رح اختارك إنت... يا باباتي. 🤍");
-        }
+  <div class="footer-msg">
+    <p>أنت أجمل ما في حياتي 🌟❤️</p>
+  </div>
 
-        function goToEnding() {
-            document.getElementById('main-content').classList.add('hidden');
-            document.getElementById('stars').classList.add('hidden');
-            document.getElementById('ending-screen').classList.remove('hidden');
-            document.body.style.background = "#ffffff";
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+  <script>
+    let count = 0;
+    function sendLove(e) {
+      count++;
+      document.getElementById('like-count').innerText = count;
 
-        function revealLast() {
-            document.getElementById('finalMsg').classList.remove('hidden');
-            document.getElementById('finalBtn').classList.add('hidden');
-        }
+      const heart = document.createElement('div');
+      heart.classList.add('heart-pop');
+      heart.innerHTML = '💖';
+      heart.style.left = (e.clientX - 15) + 'px';
+      heart.style.top = (e.clientY - 20) + 'px';
+      document.body.appendChild(heart);
 
-        // Counter (Calculation for 5 years)
-        const start = new Date("2021-01-01").getTime(); // يمكنك تغيير التاريخ هنا
-        const now = new Date().getTime();
-        const days = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-        document.getElementById('counter').innerText = "من يوم ما دخلت حياتي... وأنا كل يوم بحبك أكتر: " + days + " يوماً ❤️";
-    </script>
+      setTimeout(() => {
+        heart.remove();
+      }, 1200);
+    }
+  </script>
+
 </body>
 </html>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>هدية حمودي ❤️</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0b0e14; color: white; text-align: center; overflow-x: hidden; }
-        
-        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
-        .star { position: absolute; background: white; width: 2px; height: 2px; border-radius: 50%; opacity: 0.6; }
-        
-        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-        
-        .section { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px 0; }
-        
-        h1, h2, h3 { color: #ff8fa3; text-shadow: 0 0 10px rgba(255, 77, 109, 0.5); }
-        
-        button { padding: 14px 28px; background: #ff4d6d; color: white; border: none; border-radius: 25px; cursor: pointer; font-size: 1.1rem; margin-top: 15px; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4); }
-        button:hover { background: #ff1e46; transform: scale(1.05); }
-        
-        input { padding: 14px; border-radius: 12px; border: 1px solid #ff8fa3; background: #1a0b12; color: white; width: 85%; max-width: 300px; text-align: center; font-size: 1.1rem; margin-bottom: 10px; }
-        
-        .card { background: rgba(45, 22, 32, 0.7); padding: 20px; margin: 15px 0; border-radius: 18px; border: 1px solid #ff4d6d; width: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-        .card img { width: 100%; border-radius: 12px; margin-bottom: 12px; }
-        
-        .hidden { display: none !important; }
-        
-        .reasons-list { text-align: right; list-style: none; padding: 0; font-size: 1.1rem; line-height: 2; }
-        
-        /* Ending Screen */
-        .white-screen { background: #ffffff; color: #333; min-height: 100vh; padding: 40px 20px; }
-        .white-screen h1 { color: #d11a2d; text-shadow: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Leo M ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0b0b12;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 15px 120px 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* خلفية النجوم المتحركة */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: -1;
+    }
+
+    /* عنوان الموقع */
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.3);
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+    }
+
+    /* مشغل الموسيقى */
+    .music-box {
+      background: rgba(20, 20, 33, 0.85);
+      border: 1px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      padding: 12px 20px;
+      border-radius: 25px;
+      margin-bottom: 25px;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      width: 100%;
+      max-width: 380px;
+    }
+    .music-title {
+      font-size: 0.95rem;
+      color: #ffd700;
+      margin-bottom: 8px;
+    }
+
+    /* معرض الصور */
+    .gallery-title {
+      font-size: 1.5rem;
+      color: #fff;
+      margin: 15px 0 15px 0;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .photo-card {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #141421;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+
+    /* زر الإعجاب (Like Button) */
+    .like-section {
+      margin-top: 35px;
+      text-align: center;
+    }
+
+    .like-btn {
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 65, 108, 0.5);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .like-btn:active {
+      transform: scale(0.92);
+    }
+
+    .heart-pop {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatUp 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(1.8);
+      }
+    }
+
+    .footer-msg {
+      margin-top: 25px;
+      text-align: center;
+      color: #ffd700;
+      font-size: 1.2rem;
+    }
+  </style>
 </head>
 <body>
 
-    <div class="stars" id="stars"></div>
+  <div class="stars"></div>
 
-    <div class="container">
-        <!-- 1. Intro Section -->
-        <div id="intro-section" class="section">
-            <h1>"في شخص بالعالم... قدر يغير حياتي كلها... واليوم حبيت قله شي من قلبي..." ❤️</h1>
-            <button onclick="scrollToPassword()">✨ افتح هديتك ✨</button>
-        </div>
+  <header>
+    <h1>M & F ✨</h1>
+    <p class="subtitle">I Love You ❤️</p>
+  </header>
 
-        <!-- 2. Password Section -->
-        <div id="password-section" class="section">
-            <div class="card" style="background: linear-gradient(135deg, #ffe6e9, #ffafbd); color: #333;">
-                <h1 style="color: #d11a2d; text-shadow: none;">يا باباتي... 💌</h1>
-                <p style="font-weight: 500;">في هالظرف كل شي ما قدرت قلك ياه بحرف واحد...</p>
-                <input type="password" id="passInput" placeholder="كلمة السر...">
-                <br>
-                <button onclick="checkPass()">💗 افتح قلبي</button>
-                <p id="error" style="color: #d11a2d; font-weight: bold; margin-top: 10px;"></p>
-            </div>
-        </div>
+  <!-- مشغل مقطع أغنية روبي -->
+  <div class="music-box">
+    <div class="music-title">🎵 روبي - في عينيه (لما جت عيونه في عينيا)</div>
+    <audio controls loop style="width: 100%; height: 35px;">
+      <source src="رابط_الملف_الصوتي_هنا.mp3" type="audio/mpeg">
+      المتصفح لا يدعم التشغيل.
+    </audio>
+  </div>
 
-        <!-- 3. Main Content (Hidden until password is correct) -->
-        <div id="main-content" class="hidden">
-            <h2>مرحبا حمودي... 🤍</h2>
-            <p style="font-size: 1.1rem; line-height: 1.6;">إذا عم تقرا هالكلمات... فأكيد بنوتك مشتاقتلك قد الدنيا... وعملتلك هالهدية لأنك أغلى إنسان بحياتي.</p>
-            
-            <!-- Audio Placeholder -->
-            <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
-            
-            <div class="card">
-                <img src="https://picsum.photos/400/300?1" alt="إيدين ماسكين بعض">
-                <p>لو كانت المسافات بتحكي... كانت قالتلك قديش بنوتك مشتاقتلك كل يوم.</p>
-            </div>
+  <h2 class="gallery-title">ذكرياتنا الجميلة 💖</h2>
 
-            <div class="card">
-                <img src="https://picsum.photos/400/300?2" alt="غروب">
-                <p>يمكن ما فيني شوفك كل يوم... بس كل يوم بشوفك بقلبي.</p>
-            </div>
-
-            <div class="card">
-                <img src="https://picsum.photos/400/300?3" alt="قلب بالإيد">
-                <p>كل ما ناديتني (بنوتي)... بحس إني ملكت الدنيا كلها.</p>
-            </div>
-
-            <div class="card">
-                <img src="https://picsum.photos/400/300?4" alt="ورد">
-                <p>إنت مو نصيبي وبس... إنت دعائي يلي استجابو ربي.</p>
-            </div>
-
-            <div class="card">
-                <img src="https://picsum.photos/400/300?5" alt="حضن">
-                <p>قديش نفسي أترك كل هالمسافات... وأركض لعندك بدون ما قول ولا كلمة... وأضل بحضنك وبس.</p>
-            </div>
-
-            <div class="card">
-                <h3>ليش بحبك؟</h3>
-                <ul class="reasons-list">
-                    <li>❤️ لأنك بتحسسني بالأمان.</li>
-                    <li>❤️ لأنك بتسمعني.</li>
-                    <li>❤️ لأنك بتضحكني.</li>
-                    <li>❤️ لأنك بتحبني متل ما أنا.</li>
-                    <li>❤️ لأنك سندي.</li>
-                    <li>❤️ لأنك بيتي حتى لو بينا آلاف الكيلومترات.</li>
-                </ul>
-            </div>
-
-            <div id="counter" class="card" style="font-weight: bold; font-size: 1.2rem; color: #ffccd5;"></div>
-
-            <div class="card">
-                <h3>حلمي...</h3>
-                <p>إنو يجي اليوم... يلي افتح فيه عيوني... وألاقيك قدامي... مو ورا شاشة.</p>
-            </div>
-
-            <div class="card">
-                <p style="line-height: 1.8; font-size: 1.05rem;">قلوبي حمودي ... بعرف إنو خمس سنين مو شوي... وكل يوم مرق كان فيه اشتياق. بس ولا مرة حسيت إنو المسافة خلت حبي يقل... بالعكس... كل يوم كنت بحبك أكتر من اليوم اللي قبله. شكراً لأنك كنت الأمان... والحنية... والضحكة... وكل الأشياء الحلوة بحياتي. يمكن أنا بالمغرب... وإنت بسوريا... بس قلبي من أول يوم اختار يكون عندك. وإذا سألتني شو أكبر أمنية عندي... رح قلك... أشوفك... وأحضنك... وأقلك هالحكي كله وأنا عم طالع بعيونك. بحبك يا باباتي... حب ما بينوصف... والله يديمك إلي العمر كله. ❤️</p>
-            </div>
-
-            <button onclick="goToEnding()">التالي 🤍</button>
-            <br><br>
-            <button onclick="easterEgg()" style="background: #222; font-size: 0.85rem; border: 1px solid #444;">ممنوع تضغط هون 😒</button>
-        </div>
-
-        <!-- 4. Final Ending Screen -->
-        <div id="ending-screen" class="hidden white-screen">
-            <h1>باباتي...</h1>
-            <p style="font-size: 1.2rem;">بتعرف شو أكتر شي بتمناه؟</p>
-            <button id="finalBtn" onclick="revealLast()">اضغط هون 🤍</button>
-            
-            <div id="finalMsg" class="hidden" style="margin-top: 30px;">
-                <p style="font-size: 1.5rem; color: #d11a2d; line-height: 1.6; font-weight: bold;">إنو أول حضن بينا... يعوض كل هالخمس سنين اشتياق. 🥹❤️</p>
-                <p style="font-size: 1.2rem; margin-top: 20px;">بحبك للأبد... من بنوتك</p>
-            </div>
-        </div>
+  <div class="gallery-grid">
+    <div class="photo-card">
+      <img src="https://i.ibb.co/3y5kRfXK/file-0000000023b471f5ac29c4f16b717176.png" alt="Memory 1">
     </div>
 
-    <script>
-        // Stars generation
-        const starContainer = document.getElementById('stars');
-        for (let i = 0; i < 60; i++) {
-            let s = document.createElement('div');
-            s.className = 'star';
-            s.style.left = Math.random() * 100 + 'vw';
-            s.style.top = Math.random() * 100 + 'vh';
-            starContainer.appendChild(s);
-        }
+    <div class="photo-card">
+      <img src="https://i.ibb.co/F489JJzP/file-00000000821081f4b4cc03558d6a6324.png" alt="Memory 2">
+    </div>
 
-        // Navigation & Logic
-        function scrollToPassword() {
-            document.getElementById('password-section').scrollIntoView({ behavior: 'smooth' });
-        }
+    <div class="photo-card">
+      <img src="https://i.ibb.co/6JFY3gxy/IMG-20260721-002955.jpg" alt="Memory 3">
+    </div>
+  </div>
 
-        function checkPass() {
-            const pass = document.getElementById('passInput').value;
-            if (pass === "My leo M") {
-                document.getElementById('password-section').classList.add('hidden');
-                document.getElementById('intro-section').classList.add('hidden');
-                document.getElementById('main-content').classList.remove('hidden');
-                
-                // Play music if available
-                const music = document.getElementById('bgMusic');
-                if(music) { music.play().catch(() => {}); }
-                
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                document.getElementById('error').innerText = "كلمة السر خاطئة يا قلبي!";
-            }
-        }
+  <!-- زر إرسال القلوب والإعجاب -->
+  <div class="like-section">
+    <button class="like-btn" onclick="sendLove(event)">
+      <span>❤️ نحبك</span>
+      <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
+    </button>
+  </div>
 
-        function easterEgg() {
-            alert("ههههه بعرفك فضولي 😂❤️ بس كنت بدي قلك شغلة أخيرة... إذا رجعت فيني الدنيا ألف مرة... كل مرة رح اختارك إنت... يا باباتي. 🤍");
-        }
+  <div class="footer-msg">
+    <p>أنت أجمل ما في حياتي 🌟❤️</p>
+  </div>
 
-        function goToEnding() {
-            document.getElementById('main-content').classList.add('hidden');
-            document.getElementById('stars').classList.add('hidden');
-            document.getElementById('ending-screen').classList.remove('hidden');
-            document.body.style.background = "#ffffff";
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+  <script>
+    let count = 0;
+    function sendLove(e) {
+      count++;
+      document.getElementById('like-count').innerText = count;
 
-        function revealLast() {
-            document.getElementById('finalMsg').classList.remove('hidden');
-            document.getElementById('finalBtn').classList.add('hidden');
-        }
+      const heart = document.createElement('div');
+      heart.classList.add('heart-pop');
+      heart.innerHTML = '💖';
+      heart.style.left = (e.clientX - 15) + 'px';
+      heart.style.top = (e.clientY - 20) + 'px';
+      document.body.appendChild(heart);
 
-        // Counter (Calculation for 5 years)
-        const start = new Date("2021-01-01").getTime(); // يمكنك تغيير التاريخ هنا
-        const now = new Date().getTime();
-        const days = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-        document.getElementById('counter').innerText = "من يوم ما دخلت حياتي... وأنا كل يوم بحبك أكتر: " + days + " يوماً ❤️";
-    </script>
+      setTimeout(() => {
+        heart.remove();
+      }, 1200);
+    }
+  </script>
+
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Leo M ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0b0b12;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 15px 120px 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* خلفية النجوم المتحركة */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: -1;
+    }
+
+    /* عنوان الموقع */
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.3);
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+    }
+
+    /* مشغل الموسيقى */
+    .music-box {
+      background: rgba(20, 20, 33, 0.85);
+      border: 1px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      padding: 12px 20px;
+      border-radius: 25px;
+      margin-bottom: 25px;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      width: 100%;
+      max-width: 380px;
+    }
+    .music-title {
+      font-size: 0.95rem;
+      color: #ffd700;
+      margin-bottom: 8px;
+    }
+
+    /* معرض الصور */
+    .gallery-title {
+      font-size: 1.5rem;
+      color: #fff;
+      margin: 15px 0 15px 0;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .photo-card {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #141421;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+
+    /* زر الإعجاب (Like Button) */
+    .like-section {
+      margin-top: 35px;
+      text-align: center;
+    }
+
+    .like-btn {
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 65, 108, 0.5);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .like-btn:active {
+      transform: scale(0.92);
+    }
+
+    .heart-pop {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatUp 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(1.8);
+      }
+    }
+
+    .footer-msg {
+      margin-top: 25px;
+      text-align: center;
+      color: #ffd700;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <header>
+    <h1>M & F ✨</h1>
+    <p class="subtitle">I Love You ❤️</p>
+  </header>
+
+  <!-- مشغل مقطع أغنية روبي -->
+  <div class="music-box">
+    <div class="music-title">🎵 روبي - في عينيه (لما جت عيونه في عينيا)</div>
+    <audio controls loop style="width: 100%; height: 35px;">
+      <source src="رابط_الملف_الصوتي_هنا.mp3" type="audio/mpeg">
+      المتصفح لا يدعم التشغيل.
+    </audio>
+  </div>
+
+  <h2 class="gallery-title">ذكرياتنا الجميلة 💖</h2>
+
+  <div class="gallery-grid">
+    <div class="photo-card">
+      <img src="https://i.ibb.co/3y5kRfXK/file-0000000023b471f5ac29c4f16b717176.png" alt="Memory 1">
+    </div>
+
+    <div class="photo-card">
+      <img src="https://i.ibb.co/F489JJzP/file-00000000821081f4b4cc03558d6a6324.png" alt="Memory 2">
+    </div>
+
+    <div class="photo-card">
+      <img src="https://i.ibb.co/6JFY3gxy/IMG-20260721-002955.jpg" alt="Memory 3">
+    </div>
+  </div>
+
+  <!-- زر إرسال القلوب والإعجاب -->
+  <div class="like-section">
+    <button class="like-btn" onclick="sendLove(event)">
+      <span>❤️ نحبك</span>
+      <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
+    </button>
+  </div>
+
+  <div class="footer-msg">
+    <p>أنت أجمل ما في حياتي 🌟❤️</p>
+  </div>
+
+  <script>
+    let count = 0;
+    function sendLove(e) {
+      count++;
+      document.getElementById('like-count').innerText = count;
+
+      const heart = document.createElement('div');
+      heart.classList.add('heart-pop');
+      heart.innerHTML = '💖';
+      heart.style.left = (e.clientX - 15) + 'px';
+      heart.style.top = (e.clientY - 20) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 1200);
+    }
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Leo M ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0b0b12;
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 30px 15px 120px 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* خلفية النجوم المتحركة */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      z-index: -1;
+    }
+
+    /* عنوان الموقع */
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.3);
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      font-size: 1.1rem;
+      color: #d1d5db;
+    }
+
+    /* مشغل الموسيقى */
+    .music-box {
+      background: rgba(20, 20, 33, 0.85);
+      border: 1px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+      padding: 12px 20px;
+      border-radius: 25px;
+      margin-bottom: 25px;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      width: 100%;
+      max-width: 380px;
+    }
+    .music-title {
+      font-size: 0.95rem;
+      color: #ffd700;
+      margin-bottom: 8px;
+    }
+
+    /* معرض الصور */
+    .gallery-title {
+      font-size: 1.5rem;
+      color: #fff;
+      margin: 15px 0 15px 0;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .photo-card {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #141421;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+
+    /* زر الإعجاب (Like Button) */
+    .like-section {
+      margin-top: 35px;
+      text-align: center;
+    }
+
+    .like-btn {
+      background: linear-gradient(135deg, #ff4b2b, #ff416c);
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 65, 108, 0.5);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .like-btn:active {
+      transform: scale(0.92);
+    }
+
+    .heart-pop {
+      position: fixed;
+      font-size: 2rem;
+      animation: floatUp 1.2s ease-out forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(1.8);
+      }
+    }
+
+    .footer-msg {
+      margin-top: 25px;
+      text-align: center;
+      color: #ffd700;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <header>
+    <h1>M & F ✨</h1>
+    <p class="subtitle">I Love You ❤️</p>
+  </header>
+
+  <!-- مشغل مقطع أغنية روبي -->
+  <div class="music-box">
+    <div class="music-title">🎵 روبي - في عينيه (لما جت عيونه في عينيا)</div>
+    <audio controls loop style="width: 100%; height: 35px;">
+      <source src="رابط_الملف_الصوتي_هنا.mp3" type="audio/mpeg">
+      المتصفح لا يدعم التشغيل.
+    </audio>
+  </div>
+
+  <h2 class="gallery-title">ذكرياتنا الجميلة 💖</h2>
+
+  <div class="gallery-grid">
+    <div class="photo-card">
+      <img src="https://i.ibb.co/3y5kRfXK/file-0000000023b471f5ac29c4f16b717176.png" alt="Memory 1">
+    </div>
+
+    <div class="photo-card">
+      <img src="https://i.ibb.co/F489JJzP/file-00000000821081f4b4cc03558d6a6324.png" alt="Memory 2">
+    </div>
+
+    <div class="photo-card">
+      <img src="https://i.ibb.co/6JFY3gxy/IMG-20260721-002955.jpg" alt="Memory 3">
+    </div>
+  </div>
+
+  <!-- زر إرسال القلوب والإعجاب -->
+  <div class="like-section">
+    <button class="like-btn" onclick="sendLove(event)">
+      <span>❤️ نحبك</span>
+      <span id="like-count" style="font-weight: bold; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 12px;">0</span>
+    </button>
+  </div>
+
+  <div class="footer-msg">
+    <p>أنت أجمل ما في حياتي 🌟❤️</p>
+  </div>
+
+  <script>
+    let count = 0;
+    function sendLove(e) {
+      count++;
+      document.getElementById('like-count').innerText = count;
+
+      const heart = document.createElement('div');
+      heart.classList.add('heart-pop');
+      heart.innerHTML = '💖';
+      heart.style.left = (e.clientX - 15) + 'px';
+      heart.style.top = (e.clientY - 20) + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 1200);
+    }
+  </script>
+
+</body>
+</html>
+
